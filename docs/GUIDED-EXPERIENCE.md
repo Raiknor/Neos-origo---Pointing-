@@ -1,0 +1,5 @@
+# Guided freestyle experience
+
+Founder direction: use conversational selection questions to simplify workflows; design from the perspective of community participants, not developers.
+
+Mobile-first role-specific home: competitor (find dates, register, check in, results, MICE), judge (join assigned battle, score, confirm), host (next round, timer, announcements), organizer (guided creation, attendance, bracket, publish), manager (organization applications and contact confirmation). Provide progressive disclosure, plain Spanish, recommended defaults explicitly labeled, preset/custom paths, back/edit, draft saving, review before publish, accessible keyboard and screen reader controls, 44px touch targets, reduced motion, low bandwidth and reconnect states. Do not silently submit votes or publish results. Authorization enforced server-side; organization creation requires direct contact and human approval. Guide asks only relevant questions and skips irrelevant branches. Advanced users may edit a full configuration. Validate with real community members across roles; no claim of user research yet. This is a specification, not deployed functionality.
