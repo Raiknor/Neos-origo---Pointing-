@@ -3,9 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "start": "node server.js"
+    "start": "npx wrangler dev",
+    "check": "node --check worker.js && node --check auth.js && node --check admin.js && node --check arena.js && node --check ui.js",
+    "deploy": "npm run check && npx wrangler deploy"
   },
   "engines": {
     "node": ">=20"
-  }
+  },
+  "type": "module"
 }
