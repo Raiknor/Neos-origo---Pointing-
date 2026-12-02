@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS event_branding (
+ event_id TEXT PRIMARY KEY REFERENCES events(id),
+ logo_url TEXT NOT NULL DEFAULT '',
+ cover_url TEXT NOT NULL DEFAULT '',
+ accent TEXT NOT NULL DEFAULT '#B80000',
+ description TEXT NOT NULL DEFAULT '',
+ updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
