@@ -1,0 +1,7 @@
+# Freestyle format templates and organization approval
+
+Founder requirements: competition systems support presets, customization and reusable configurations. Creating an organization always requires direct communication with the founder or an authorized NEOS ORIGO manager and explicit human approval. Registration or verified status alone never grants organization creation.
+
+Proposed implementation: preset, adapted preset and custom format modes; versioned reusable templates scoped to organizations; configurable participants, teams, rounds, timing, judging criteria, scoring scales, weights, tie rules, penalties, qualification and attendance adaptation. Validate compatible settings before publication. Freeze a versioned rules snapshot for each published event; changes after competition starts require explicit audited procedure. Keep global ranking eligibility, conduct rules, security and MICE model definitions separate from custom competition rules.
+
+Organization applications remain pending until a designated manager records direct contact and explicitly approves. Only server-authorized founder/manager roles may approve; no self-approval or automatic creation. Record approver, applicant, contact confirmation and decision time; avoid storing unnecessary private conversation content. Existing organizations require review rather than automatic deletion. Organization approval does not automatically authorize every member to create events. This specification is not deployed enforcement; migration, authorization endpoints, UI and tests remain pending.
