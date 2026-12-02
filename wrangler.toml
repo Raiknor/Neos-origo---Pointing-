@@ -1,4 +1,9 @@
-name = "neos-origo-battle-judge"
+name = "neos-origo---pointing"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "neos-origo-db"
+database_id = "9c2294c1-04f4-4347-ad8a-98cf06dec7d5"
