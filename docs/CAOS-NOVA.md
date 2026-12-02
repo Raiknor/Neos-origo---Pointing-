@@ -1,0 +1,3 @@
+# CAOS NOVA — por NEOS ORIGO
+
+Nombre propuesto por el fundador para la plataforma del circuito de freestyle: CAOS NOVA, por NEOS ORIGO. La plataforma tiene identidad propia y conserva su vínculo con el crew fundador. NEOS ORIGO mantiene su identidad como hermandad, academia y organización cazatalentos. Interpretación creativa propuesta: construir a partir del caos sin eliminar la libertad artística. La primera disciplina sigue siendo freestyle y el primer ecosistema Costa Rica. No se modifica aún el nombre del repositorio, dominio, aplicación desplegada ni identidad gráfica. Disponibilidad comercial y de dominio no verificada.
