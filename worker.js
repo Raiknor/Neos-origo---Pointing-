@@ -1,5 +1,6 @@
+import {organizations} from './organizations.js';
 import {membership} from './membership.js';
-import {readObject,InvalidInput,checkOrigin} from './input.js';
+import {InvalidInput,checkOrigin} from './input.js';
 import {auth} from './auth.js';
 import {ecosystems} from './ecosystems.js';
 import {admin} from './admin.js';
@@ -24,7 +25,7 @@ const adminResult=await admin({db,route,req,user,json,clean});if(adminResult)ret
 const arenaResult=await arena({db,route,req,user,hash,token,json});if(arenaResult)return arenaResult;
 if(!user)return json({error:'Inicia sesión'},401);
 if(route==='events'&&req.method==='GET')return json({events:(await db.prepare('SELECT e.id,e.title,e.status,o.name organization FROM events e JOIN organizations o ON o.id=e.organization_id WHERE o.owner_user_id=? ORDER BY e.created_at DESC').bind(user.id).all()).results});
-if(route==='events'&&req.method==='POST'){const b=await readObject(req),name=clean(b.organization,100),title=clean(b.title,100);if(!name||!title)return json({error:'Completa ambos nombres'},400);let o=await db.prepare('SELECT id FROM organizations WHERE owner_user_id=? AND name=?').bind(user.id,name).first();if(!o){o={id:crypto.randomUUID()};await db.prepare('INSERT INTO organizations(id,name,slug,owner_user_id) VALUES(?,?,?,?)').bind(o.id,name,o.id,user.id).run()}await db.prepare('INSERT INTO events(id,organization_id,title) VALUES(?,?,?)').bind(crypto.randomUUID(),o.id,title).run();return json({ok:true},201)}
+const orgResult=await organizations({db,route,user,req,json});if(orgResult)return orgResult;
 return json({error:'No encontrado'},404);
 }catch(e){if(e instanceof InvalidInput)return json({error:'Solicitud inválida'},400);console.error('Error interno del Worker');return json({error:'Error interno del servicio'},500)}}};
 async function session(req,db) {
