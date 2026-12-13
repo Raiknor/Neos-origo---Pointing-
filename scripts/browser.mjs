@@ -170,6 +170,12 @@ try {
   const download = await downloaded;
   assert.equal(download.suggestedFilename(), "portafolio.json");
   await download.delete();
+  await page.goto(base + "/lab/");
+  await wait("Ganador · Sur");
+  await scan("laboratorio");
+  await page.locator("#rules").fill('{"rules":{"version":1}}');
+  await click("Simular");
+  await wait("Campos no admitidos o incompletos");
   assert.deepEqual(errors, []);
   console.log("Colaboración y revocación verificadas");
 } catch (error) {

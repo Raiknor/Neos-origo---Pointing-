@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Format Lab · CAOS NOVA</title>
+    <link rel="stylesheet" href="/studio/studio.css" />
+    <script type="module" src="lab.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar wrap">
+        <strong>CAOS NOVA <small>BY NEOS ORIGO</small></strong
+        ><a href="/studio/">Volver al estudio</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <h1>Format Lab<span>.</span></h1>
+        <small>SIMULADOR LOCAL / V1</small>
+      </div>
+      <p>
+        Prueba reglas con datos ficticios. Los resultados se calculan aquí y no
+        cuentan para ninguna clasificación.
+      </p>
+      <details>
+        <summary>Cómo se decide el resultado</summary>
+        <p>
+          Usa identificadores distintos para personas, equipos y cruces. En cada
+          cruce indica dos equipos o ganadores de cruces anteriores. Cada bloque
+          de rondas cuesta una vida al perdedor. Gana el último equipo con
+          vidas. Cada cruce empieza con las vidas completas.
+        </p>
+        <p>
+          En «points» se suman los puntos multiplicados por sus pesos. En
+          «rounds» se cuentan rondas ganadas. Las notas son enteras y siguen el
+          orden de los criterios. Un empate sin réplicas disponibles detiene la
+          simulación.
+        </p>
+      </details>
+      <label
+        >Formato y puntuaciones de prueba (JSON)<textarea
+          id="rules"
+          rows="19"
+          maxlength="65536"
+          spellcheck="false"
+        ></textarea>
+      </label>
+      <div class="bar">
+        <button id="simulate">Simular</button
+        ><button class="secondary" id="reset">Recuperar ejemplo</button>
+      </div>
+      <section aria-live="polite" id="view"></section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "rules": {
+    "version": 1,
+    "teams": [
+      { "id": "Sur", "members": ["Sur 1"] },
+      { "id": "Norte", "members": ["Norte 1", "Norte 2", "Norte 3"] }
+    ],
+    "criteria": [
+      { "label": "Contenido", "max": 10, "weight": 2 },
+      { "label": "Ritmo", "max": 10, "weight": 1 }
+    ],
+    "bracket": [{ "id": "Final", "left": "Sur", "right": "Norte" }],
+    "rounds": 1,
+    "lives": 1,
+    "replicas": 1,
+    "victory": "points"
+  },
+  "frames": [
+    { "match": "Final", "left": [7, 8], "right": [8, 6] },
+    { "match": "Final", "left": [9, 7], "right": [8, 7] }
+  ]
+}
