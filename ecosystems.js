@@ -51,11 +51,11 @@ export async function ecosystems({db,route,req,user,json}) {
     if(!title || !kinds.has(kind) || !Number.isSafeInteger(position) || position<0 || position>100000 || (parent!==null&&(typeof parent!=='string'||!idPattern.test(parent))) || !config || typeof config!=='object' || Array.isArray(config)) return json({error:'Datos de módulo inválidos'},400);
     const encoded=JSON.stringify(config);
     if(new TextEncoder().encode(encoded).length>4096) return json({error:'Configuración demasiado extensa'},400);
-    if(parent!==null && !await db.prepare('SELECT id FROM ecosystem_nodes WHERE ecosystem_id=? AND id=?').bind(id,parent).first()) return json({error:'Módulo padre no válido'},400);
+    if(parent!==null && !await db.prepare('SELECT id FROM ecosystem_nodes WHERE ecosystem_id=? AND id=? AND archived=0').bind(id,parent).first()) return json({error:'Módulo padre no válido'},400);
     const nodeId=crypto.randomUUID();
-    const result=await db.prepare("INSERT INTO ecosystem_nodes(id,ecosystem_id,parent_id,title,kind,position,config_json) SELECT ?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM ecosystem_nodes WHERE ecosystem_id=?)<500 AND EXISTS(SELECT 1 FROM ecosystems e LEFT JOIN ecosystem_members m ON m.ecosystem_id=e.id AND m.user_id=? AND m.role!='owner' WHERE e.id=? AND (e.owner_id=? OR m.role IN ('admin','editor')))").bind(nodeId,id,parent,title,kind,position,encoded,id,user.id,id,user.id).run();
+    const result=await db.prepare("INSERT INTO ecosystem_nodes(id,ecosystem_id,parent_id,title,kind,position,config_json) SELECT ?,?,?,?,?,?,? WHERE (? IS NULL OR EXISTS(SELECT 1 FROM ecosystem_nodes WHERE ecosystem_id=? AND id=? AND archived=0)) AND (SELECT COUNT(*) FROM ecosystem_nodes WHERE ecosystem_id=?)<500 AND EXISTS(SELECT 1 FROM ecosystems e LEFT JOIN ecosystem_members m ON m.ecosystem_id=e.id AND m.user_id=? AND m.role!='owner' WHERE e.id=? AND (e.owner_id=? OR m.role IN ('admin','editor')))").bind(nodeId,id,parent,title,kind,position,encoded,parent,id,parent,id,user.id,id,user.id).run();
     if(result.meta.changes!==1) return json({error:'Límite de módulos o permiso modificado'},409);
-    return json({id:nodeId,parent_id:parent,title,kind,position,config},201);
+    return json({id:nodeId,revision:1,parent_id:parent,title,kind,position,config},201);
   }
   return json({error:'Método no permitido'},405,{Allow:nodes?'POST':'GET'});
 }
@@ -65,18 +65,18 @@ async function detail(db,id,user,json) {
   const actor = user?.id ?? null;
   const {results} = await db.prepare(`
     SELECT ${columns}, CASE WHEN e.owner_id=? THEN 'owner' ELSE m.role END AS role,
-           n.id AS node_id,n.parent_id,n.title,n.kind,n.position,n.config_json
+           n.id AS node_id,n.revision,n.parent_id,n.title,n.kind,n.position,n.config_json
     FROM ecosystems e
     LEFT JOIN ecosystem_members m ON m.ecosystem_id=e.id AND m.user_id=? AND m.role!='owner'
-    LEFT JOIN ecosystem_nodes n ON n.ecosystem_id=e.id
+    LEFT JOIN ecosystem_nodes n ON n.ecosystem_id=e.id AND n.archived=0
     WHERE e.id=? AND (e.visibility='public' OR e.owner_id=? OR m.user_id IS NOT NULL)
     ORDER BY n.parent_id,n.position,n.id LIMIT 500
   `).bind(actor,actor,id,actor).all();
   if (!results.length) return json({error:'No encontrado'},404);
   const {slug,name,description,visibility,created_at,role} = results[0];
   const nodes = results.filter(row=>row.node_id!==null).map(
-    ({node_id,parent_id,title,kind,position,config_json}) =>
-      ({id:node_id,parent_id,title,kind,position,config:JSON.parse(config_json)})
+    ({node_id,revision,parent_id,title,kind,position,config_json}) =>
+      ({id:node_id,revision,parent_id,title,kind,position,config:JSON.parse(config_json)})
   );
   return json({ecosystem:{id,slug,name,description,visibility,created_at,role},nodes});
 }

@@ -25,3 +25,23 @@ La propiedad reside en ecosystems.owner_id. El administrador global no la hereda
 
 Todas las escrituras requieren Origin del mismo origen y sesión. Las operaciones
 indisponibles devuelven 404 para evitar revelar membresías. No se envían mensajes.
+
+## Contratos de desarrollo 002
+
+Aplicar 0008 a 0011 en orden únicamente con Wrangler local. organizations.js
+separa autorización de alta y verificación pública. Ver FORMAT-TEMPLATES-AND-ORG-APPROVAL.
+limits.js aplica un contador compartido de login y registro. GET /api/ecosystems/:space/members
+lista hasta cien miembros para el propietario. 0010 registra emisión, cancelación
+explícita y baja en audit_log. La baja escribe el actor en membership_removals,
+el trigger valida propiedad, retira el rol, cancela invitaciones y registra la acción.
+
+node-actions.js expone POST /api/ecosystems/:space/nodes/:id/edit con revision,
+title, parent_id y position. El título, padre y posición se reemplazan juntos.
+El padre nulo mueve a la raíz. Una consulta recursiva dentro de la escritura
+rechaza ciclos y padres de otros espacios. archive y restore usan el mismo prefijo
+y requieren revision. Archivar primero las hojas y restaurar primero los padres.
+Conflicto de versión o jerarquía devuelve 409. Recargar antes de reintentar.
+GET sobre el sufijo history devuelve hasta 50 estados anteriores con el actor
+que los sustituyó. GET /api/ecosystems/:space/archive lista archivados.
+Los archivados cuentan para el límite de 500. El historial y archivo requieren
+permisos de edición. Nunca usar como HTML el contenido recibido.

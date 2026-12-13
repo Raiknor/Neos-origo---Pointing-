@@ -51,3 +51,29 @@ test('membership binds issuer, space, recipient and expiry and rolls back failed
   assert.deepEqual(results.map(r=>r.status).sort(),[200,404]);
   assert.equal(sql.prepare('SELECT count(*) n FROM audit_log').get().n,1);
 });
+
+test('only actual owner can remove and removal records both identities atomically',t=>{
+  const db=new DatabaseSync(':memory:');
+  t.after(()=>db.close());
+  db.exec(readFileSync('schema.sql','utf8'));
+  for(const file of readdirSync('migrations').filter(f=>f.endsWith('.sql')).sort()){
+    db.exec(readFileSync('migrations/'+file,'utf8'));
+  }
+  db.exec(`
+    INSERT INTO users(id,email,password_hash,display_name) VALUES
+      ('a','a@example.invalid','dummy','A'),('b','b@example.invalid','dummy','B');
+    INSERT INTO ecosystems(id,name,slug,owner_id) VALUES('space','Crew','crew','a');
+    INSERT INTO ecosystem_members VALUES('space','b','member');
+  `);
+  const remove=db.prepare("INSERT INTO membership_removals(id,actor,space,recipient,role) VALUES('r',?,'space','b','member')");
+  assert.throws(()=>remove.run('b'),/invalid membership removal/);
+  db.exec("CREATE TRIGGER stop BEFORE INSERT ON audit_log BEGIN SELECT RAISE(ABORT,'failed'); END;");
+  assert.throws(()=>remove.run('a'),/failed/);
+  assert.equal(db.prepare('SELECT count(*) n FROM ecosystem_members').get().n,1);
+  db.exec('DROP TRIGGER stop');
+  remove.run('a');
+  const audit=db.prepare("SELECT * FROM audit_log WHERE action='membership.remove'").get();
+  assert.equal(audit.actor_user_id,'a');
+  assert.equal(JSON.parse(audit.details_json).recipient,'b');
+  assert.equal(db.prepare('SELECT count(*) n FROM ecosystem_members').get().n,0);
+});

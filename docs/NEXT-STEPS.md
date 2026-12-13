@@ -1,11 +1,12 @@
-# Reanudación
+# Reanudación desde 002
 
-1. Revisar git status y git log, comparar origin/dev/ecosystem-builder sin perder
-   commits locales. Confirmar filtros de Cloudflare y revisión activa del entorno.
-   Repetir TESTING.md. No usar el instalador anterior fijado a un SHA.
-2. Probar aprobación humana de organizaciones y acceso de cuentas existentes.
-   Definir transición sin pérdida de eventos. Añadir controles de frecuencia.
-3. Completar listado y baja con actor auditable, rechazo voluntario e interfaz
-   de invitaciones. Probar paginación, aislamiento y accesibilidad.
-4. Edición de módulos con versión condicional, movimiento sin ciclos y restauración.
-   Ensayar concurrencia antes del constructor visual. Seguir MASTER-ROADMAP.md.
+1. Revisar git log y el PR 1 contra dev/ecosystem-builder. No mezclar los cinco
+   originales locales con la serie publicada de autoría técnica. La rama de 002
+   parte de 609a4d2. Repetir TESTING.md antes de proponer su revisión por separado.
+2. Validar con responsables la designación de revisores, probar el panel con teclado
+   y lector de pantalla, revisar rechazo de organizaciones heredadas y alertas.
+3. Completar gestión de roles, rechazo de invitaciones, paginación y retención.
+   Probar carga y cuotas en redes compartidas. Ningún ensayo en producción.
+4. Construir la interfaz visual accesible sobre node-actions.js con recuperación
+   ante conflictos. Añadir pruebas generativas de jerarquías e historial, después
+   Playwright y Axe. Ver MASTER-ROADMAP.md.
