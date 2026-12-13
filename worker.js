@@ -1,3 +1,4 @@
+import {nodeActions} from './node-actions.js';
 import {limitAuth} from './limits.js';
 import {organizations} from './organizations.js';
 import {membership} from './membership.js';
@@ -22,6 +23,7 @@ const limited=await limitAuth({db,req,route,hash,json});if(limited)return limite
 const {user,digest}=await session(req,db);
 const authResult=await auth({db,route,req,user,digest,hash,token,derive,json,clean});if(authResult)return authResult;
 const membershipResult=await membership({db,route,req,user,json});if(membershipResult)return membershipResult;
+const nodeResult=await nodeActions({db,route,req,user,json});if(nodeResult)return nodeResult;
 const ecosystemResult=await ecosystems({db,route,req,user,json});if(ecosystemResult)return ecosystemResult;
 const adminResult=await admin({db,route,req,user,json,clean});if(adminResult)return adminResult;
 const arenaResult=await arena({db,route,req,user,hash,token,json});if(arenaResult)return arenaResult;

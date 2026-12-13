@@ -62,3 +62,13 @@ await call('organizations/review',404,{id:application.id,decision:'approved',con
 await call('events',403,event,next);
 assert.deepEqual((await (await call('organizations',200,undefined,guest)).json()).queue,[]);
 console.log('D1 local: creación automática y autoaprobación bloqueadas');
+const original = detail.nodes[0];
+const nodeRoute = route+'/nodes/'+original.id;
+const edit = {revision:1,title:'Memoria',parent_id:null,position:1};
+await call(nodeRoute+'/edit',409,{...edit,parent_id:original.id},next);
+await call(nodeRoute+'/edit',200,edit,next);
+await call(nodeRoute+'/archive',200,{revision:2},next);
+assert.equal((await (await call(route+'/archive',200,undefined,next)).json()).nodes.length,1);
+await call(nodeRoute+'/restore',200,{revision:3},next);
+assert.equal((await (await call(nodeRoute+'/history',200,undefined,next)).json()).versions.length,3);
+console.log('D1 local: edición, ciclos, archivo, restauración e historial correctos');
