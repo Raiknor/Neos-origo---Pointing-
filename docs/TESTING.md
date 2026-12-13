@@ -19,3 +19,10 @@ Dependabot. Comparar Dependency Cruiser y Knip con controles actuales antes de
 añadirlos. Fast-check para árboles, Vitest Workers para bindings y Playwright,
 Axe y Lighthouse para UI. Revisar teclado, lector de pantalla y móvil manualmente.
 No se han ejecutado esas herramientas en este ciclo.
+
+### Ejecución 002
+npm run check incluye npm run format:check. npm run verify añade pruebas SQLite
+de aprobación, límites, auditoría y árbol. npm run test:d1 también verifica
+que no se puede crear una organización implícitamente, el listado de miembros,
+los conflictos de jerarquía y el historial. No confundir el ensayo de API con
+pruebas de interfaz. La aprobación positiva y el contador se probaron en SQLite.

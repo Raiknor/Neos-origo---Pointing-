@@ -1,8 +1,8 @@
 # Secuencia y estado
 
 1. Constructor en desarrollo. Creación, descubrimiento, módulos jerárquicos,
-   invitación y baja por API validados localmente. Pendientes edición versionada,
-   orden, eliminación recuperable, historial por actor, roles configurables, interfaz
+   invitación y baja por API validados localmente. En 002 se añaden edición versionada,
+   orden, archivo recuperable e historial por API. Pendientes roles configurables, interfaz
    móvil, temas seguros, publicación explícita, extensiones y exportación.
 2. Eventos y arbitraje parciales. Resolver aprobación humana y consentimiento,
    ensayar simultaneidad y recuperación. Añadir calendario, cupos, asistencia,
