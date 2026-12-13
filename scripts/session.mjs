@@ -49,6 +49,8 @@ assert.deepEqual(attempts.map(r=>r.status).sort(),[200,404]);
 assert.deepEqual(await inbox(guest),[]);
 await call(accept,404,{},guest);
 await call(route+'/nodes',201,{title:'Prueba'},guest);
+await call(route+"/members",404,undefined,guest);
+assert.deepEqual((await (await call(route+"/members",200,undefined,next)).json()).members,[{user_id:recipient,role:"editor"}]);
 await call(route+'/members/'+recipient+'/remove',200,{},next);
 await call(route,404,undefined,guest);
 await call(route+'/nodes',404,{title:'Prueba'},guest);

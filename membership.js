@@ -38,20 +38,23 @@ async function change(db,space,actor,target,action) {
   }
   if (action==='cancel') {
     return db.prepare(`
-      UPDATE ecosystem_invites SET cancelled_at=?
+      UPDATE ecosystem_invites SET cancelled_at=?,cancelled_by=?
       WHERE id=? AND ecosystem_id=? AND accepted_at IS NULL AND cancelled_at IS NULL
       AND EXISTS (SELECT 1 FROM ecosystems WHERE id=? AND owner_id=?)
-    `).bind(now,target,space,space,actor).run();
+    `).bind(now,actor,target,space,space,actor).run();
   }
   return db.prepare(`
-    DELETE FROM ecosystem_members WHERE ecosystem_id=? AND user_id=? AND user_id<>?
-      AND role IN ('member','editor')
-      AND EXISTS (SELECT 1 FROM ecosystems WHERE id=? AND owner_id=?)
-  `).bind(space,target,actor,space,actor).run();
+    INSERT INTO membership_removals(id,actor,space,recipient,role)
+    SELECT ?,?,m.ecosystem_id,m.user_id,m.role FROM ecosystem_members m
+    JOIN ecosystems e ON e.id=m.ecosystem_id
+    WHERE e.id=? AND m.user_id=? AND m.role IN ('member','editor')
+      AND e.owner_id=? AND e.owner_id<>m.user_id
+  `).bind(crypto.randomUUID(),actor,space,target,actor).run();
 }
 
 export async function membership({route,req,user,db,json}) {
   if (route==='ecosystems/invitations') return inbox(db,user,req,json);
+  if (req.method==='GET') return roster(route,db,user,json);
   const match = routes.exec(route);
   if (!match) return;
   if (!user) return json({error:'Inicia sesión'},401);
@@ -73,4 +76,17 @@ async function inbox(db,user,req,json) {
     ORDER BY i.expires_at,i.id LIMIT 100
   `).bind(user.id,Date.now()).all();
   return json({invitations:results});
+}
+
+async function roster(route,db,user,json) {
+  const match = /^ecosystems\/([a-f0-9-]{36})\/members$/i.exec(route);
+  if (!match) return;
+  if (!user) return json({error:'Inicia sesión'},401);
+  const {results} = await db.prepare(`
+    SELECT m.user_id,m.role FROM ecosystems e
+    LEFT JOIN ecosystem_members m ON e.id=m.ecosystem_id AND m.role!='owner'
+    WHERE e.id=? AND e.owner_id=? ORDER BY m.user_id LIMIT 100
+  `).bind(match[1],user.id).all();
+  if (!results.length) return denied(json);
+  return json({members:results.filter(m=>m.user_id!==null)});
 }
