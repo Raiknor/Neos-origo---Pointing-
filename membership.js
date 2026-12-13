@@ -1,7 +1,7 @@
 import { readObject } from "./input.js";
 
 const routes =
-  /^ecosystems\/([a-f0-9-]{36})\/(invites|members)(?:\/([a-f0-9-]{36})\/(accept|cancel|remove))?$/i;
+  /^ecosystems\/([a-f0-9-]{36})\/(invites|members)(?:\/([a-f0-9-]{36})\/(accept|cancel|decline|remove))?$/i;
 const denied = (json) => json({ error: "Operación no disponible" }, 404);
 
 async function issue(db, space, actor, req, json) {
@@ -51,6 +51,18 @@ async function change(db, space, actor, target, action) {
     `,
       )
       .bind(now, target, space, actor, now, space, space, actor)
+      .run();
+  }
+  if (action === "decline") {
+    return db
+      .prepare(
+        `
+      UPDATE ecosystem_invites SET cancelled_at=?,cancelled_by=?
+      WHERE id=? AND ecosystem_id=? AND recipient=? AND expires_at>?
+      AND accepted_at IS NULL AND cancelled_at IS NULL
+    `,
+      )
+      .bind(now, actor, target, space, actor, now)
       .run();
   }
   if (action === "cancel") {

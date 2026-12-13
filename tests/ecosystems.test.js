@@ -115,3 +115,24 @@ test('versioned node edits isolate spaces, prevent cycles and restore ancestors 
   assert.deepEqual((await act(leaf,'history',undefined,bob)).body.versions,[]);
   assert.equal((await act(leaf,'history')).body.versions[0].state.parent_id,child.id);
 });
+
+import fc from 'fast-check';
+test('generated ancestor chains reject moves beneath any descendant without adding versions',async t=>{
+  const {create,call,db,sqlite}=fixture(t);
+  const space=await create(alice,'Taller');
+  const path='ecosystems/'+space.id+'/nodes';
+  const ids=[];
+  for(let i=0;i<20;i++){
+    const res=await call(path,alice,{title:'Página '+i,parent_id:ids.at(-1)??null});
+    ids.push((await res.json()).id);
+  }
+  await fc.assert(fc.asyncProperty(fc.integer({min:0,max:19}),fc.integer({min:0,max:19}),async(a,b)=>{
+    const index=Math.min(a,b),target=Math.max(a,b);
+    const req=new Request('https://test.invalid',{method:'POST',body:JSON.stringify({
+      revision:1,position:1,title:'Intento',parent_id:ids[target]
+    })});
+    const status=await nodeActions({db,req,user:alice,route:path+'/'+ids[index]+'/edit',json:(_,s=200)=>s});
+    assert.equal(status,409);
+  }),{seed:3004,numRuns:80});
+  assert.equal(sqlite.prepare('SELECT count(*) AS n FROM node_versions').get().n,0);
+});

@@ -55,6 +55,13 @@ async function dashboard(selected) {
       invite.name,
       "Invitación · " + roles[invite.role],
     );
+    button(actions, "Rechazar", async () => {
+      await api(
+        spacePath(invite.ecosystem_id) + "/invites/" + invite.id + "/decline",
+        {},
+      );
+      await dashboard(id);
+    });
     button(actions, "Aceptar", async () => {
       await api(
         spacePath(invite.ecosystem_id) + "/invites/" + invite.id + "/accept",
