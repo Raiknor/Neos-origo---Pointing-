@@ -1,0 +1,31 @@
+export async function body(req) {
+  const length = Number(req.headers.get('Content-Length') || 0);
+  if(length>16384) return null;
+  const reader=req.body?.getReader();
+  if(!reader) return null;
+  const decoder=new TextDecoder('utf-8',{fatal:true});
+  let bytes=0, raw='';
+  try {
+    while(true) {
+      const {value,done}=await reader.read();
+      if(done) break;
+      bytes+=value.byteLength;
+      if(bytes>16384) { await reader.cancel(); return null; }
+      raw+=decoder.decode(value,{stream:true});
+    }
+    raw+=decoder.decode();
+    const parsed=JSON.parse(raw);
+    return parsed && typeof parsed==='object' && !Array.isArray(parsed) ? parsed : null;
+  } catch { return null; } finally { reader.releaseLock(); }
+}
+
+export class InvalidInput extends Error {}
+export async function readObject(req) {
+  const value = await body(req);
+  if (!value) throw new InvalidInput();
+  return value;
+}
+
+export function checkOrigin(req, origin) {
+  return ['GET','HEAD','OPTIONS'].includes(req.method) || req.headers.get('Origin') === origin;
+}

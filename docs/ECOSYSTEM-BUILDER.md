@@ -1,3 +1,5 @@
+> Registro histórico del incremento 01. Para invitaciones y bajas consultar [el contrato actual](ARCHITECTURE.md).
+
 # Ecosystem Builder — increment 01
 Status: development only. No production migration or deployment authorized.
 
