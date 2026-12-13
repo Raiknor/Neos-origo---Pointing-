@@ -3,5 +3,5 @@
     "target": "ES2022", "module": "NodeNext", "checkJs": true, "allowJs": true,
     "noEmit": true, "strict": true, "types": []
   },
-  "include": ["input.js", "credentials.js"]
+  "include": ["input.js", "credentials.js", "blocks.js"]
 }

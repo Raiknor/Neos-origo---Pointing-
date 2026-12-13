@@ -160,3 +160,82 @@ console.log(
     Math.round(performance.now() - start) +
     " ms",
 );
+const creator = (
+  await call("register", 200, { ...account, email: "artist@example.invalid" })
+).headers
+  .get("set-cookie")
+  .split(";")[0];
+const createSpace = async (visibility) =>
+  (
+    await (
+      await call("ecosystems", 201, { name: "Portfolio", visibility }, creator)
+    ).json()
+  ).id;
+const publicSpace = "ecosystems/" + (await createSpace("public"));
+const art = publicSpace + "/portfolio";
+const data = {
+  theme: { color: "#112233", font: "mono", spacing: 24, layout: "list" },
+  blocks: [{ type: "text", title: "Notas", content: "Borrador" }],
+};
+await call(art + "/save", 201, { revision: 0, document: data }, creator);
+await call(art + "/public", 404);
+await call(art, 404, undefined, guest);
+await call(art + "/publish", 400, { revision: 1 }, creator);
+await call(art + "/publish", 200, { revision: 1, confirm: true }, creator);
+const invitation = await (
+  await call(publicSpace + "/invites", 201, { recipient }, creator)
+).json();
+await call(
+  publicSpace + "/invites/" + invitation.id + "/accept",
+  200,
+  {},
+  guest,
+);
+await call(
+  art + "/role",
+  200,
+  { member: recipient, label: "Cronista", permission: "review" },
+  creator,
+);
+await call(art, 200, undefined, guest);
+await call(art + "/save", 409, { revision: 1, document: data }, guest);
+await call(
+  art + "/role",
+  200,
+  { member: recipient, label: "Cronista", permission: "edit" },
+  creator,
+);
+data.blocks[0].content = "Solo en privado";
+const changes = await Promise.all(
+  [creator, guest].map((cookie) =>
+    fetch(origin + "/api/" + art + "/save", {
+      method: "POST",
+      headers: { origin, cookie },
+      body: JSON.stringify({ revision: 1, document: data }),
+    }),
+  ),
+);
+assert.deepEqual(changes.map((r) => r.status).sort(), [201, 409]);
+await call(art + "/publish", 404, { revision: 2, confirm: true }, guest);
+assert.equal((await (await call(art + "/public", 200)).json()).revision, 1);
+assert.equal(
+  (await (await call(art + "/1", 200, undefined, creator)).json()).document
+    .blocks[0].content,
+  "Borrador",
+);
+await call(publicSpace + "/members/" + recipient + "/remove", 200, {}, creator);
+await call(art, 404, undefined, guest);
+await call(art + "/withdraw", 200, {}, creator);
+await call(art + "/public", 404);
+const privateArt =
+  "ecosystems/" + (await createSpace("private")) + "/portfolio";
+await call(privateArt + "/save", 201, { revision: 0, document: data }, creator);
+await call(
+  privateArt + "/publish",
+  404,
+  { revision: 1, confirm: true },
+  creator,
+);
+console.log(
+  "D1 local: borradores, permisos, versiones concurrentes, publicación y retirada verificadas",
+);

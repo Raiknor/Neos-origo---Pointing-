@@ -1,3 +1,4 @@
+import {portfolio} from './portfolio.js';
 import {settings} from './space-settings.js';
 import {nodeActions} from './node-actions.js';
 import {limitAuth} from './limits.js';
@@ -22,7 +23,7 @@ if(route==='public'&&req.method==='GET')return json({events:(await db.prepare("S
 const {user,digest}=await session(req,db);
 const limited=await limitAuth({db,req,route,hash,json,user});if(limited)return limited;
 const authResult=await auth({db,route,req,user,digest,hash,token,json,clean});if(authResult)return authResult;
-for (const handler of [settings,membership,nodeActions,ecosystems]) {
+for (const handler of [portfolio,settings,membership,nodeActions,ecosystems]) {
   const result = await handler({db,route,req,user,json});
   if(result) return result;
 }
