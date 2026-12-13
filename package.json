@@ -7,7 +7,8 @@
     "check": "node --check worker.js && node --check auth.js && node --check admin.js && node --check arena.js && node --check ui.js && node --check ecosystems.js && node scripts/quality.js",
     "deploy": "npm run check && npm test && npx wrangler deploy",
     "test": "node --test tests/*.test.js",
-    "verify": "npm run check && npm test && npm audit --audit-level=high"
+    "verify": "npm run check && npm test && npm audit --audit-level=high",
+    "test:d1": "bash scripts/local-d1.sh"
   },
   "engines": {
     "node": ">=22"
