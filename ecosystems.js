@@ -64,7 +64,7 @@ export async function ecosystems({db,route,req,user,json}) {
 async function detail(db,id,user,json) {
   const actor = user?.id ?? null;
   const {results} = await db.prepare(`
-    SELECT ${columns}, CASE WHEN e.owner_id=? THEN 'owner' ELSE m.role END AS role,
+    SELECT ${columns},json_extract(e.theme_json,'$.theme') AS theme, CASE WHEN e.owner_id=? THEN 'owner' ELSE m.role END AS role,
            n.id AS node_id,n.revision,n.parent_id,n.title,n.kind,n.position,n.config_json
     FROM ecosystems e
     LEFT JOIN ecosystem_members m ON m.ecosystem_id=e.id AND m.user_id=? AND m.role!='owner'
@@ -73,10 +73,10 @@ async function detail(db,id,user,json) {
     ORDER BY n.parent_id,n.position,n.id LIMIT 500
   `).bind(actor,actor,id,actor).all();
   if (!results.length) return json({error:'No encontrado'},404);
-  const {slug,name,description,visibility,created_at,role} = results[0];
+  const {slug,name,description,visibility,created_at,role,theme} = results[0];
   const nodes = results.filter(row=>row.node_id!==null).map(
     ({node_id,revision,parent_id,title,kind,position,config_json}) =>
       ({id:node_id,revision,parent_id,title,kind,position,config:JSON.parse(config_json)})
   );
-  return json({ecosystem:{id,slug,name,description,visibility,created_at,role},nodes});
+  return json({ecosystem:{id,slug,name,description,visibility,created_at,role,theme},nodes});
 }

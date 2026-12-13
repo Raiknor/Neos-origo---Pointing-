@@ -35,5 +35,8 @@ for i in {1..60}; do
   if curl -fs "http://127.0.0.1:$port/api/health" >/dev/null; then break; fi
   sleep 1
 done
-node scripts/session.mjs "$port"
-if [[ ${BROWSER_TEST:-0} == 1 ]]; then node scripts/browser.mjs "$port"; fi
+if [[ ${BROWSER_TEST:-0} == 1 ]]; then
+  node scripts/browser.mjs "$port"
+else
+  node scripts/session.mjs "$port"
+fi
