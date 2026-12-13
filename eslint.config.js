@@ -1,5 +1,27 @@
 export default [
   {
+    files: ["public/**/*.js"],
+    rules: {
+      "no-implied-eval": "error",
+      "no-restricted-properties": [
+        "error",
+        { property: "innerHTML" },
+        { property: "outerHTML" },
+        { property: "insertAdjacentHTML" },
+        { object: "document", property: "write" },
+      ],
+    },
+  },
+  {
+    files: ["*.js"],
+    rules: {
+      "no-new-func": "error",
+      "no-throw-literal": "error",
+      "no-return-assign": "error",
+      "no-restricted-globals": ["error", "window", "document", "localStorage"],
+    },
+  },
+  {
     files: [
       "*.js",
       "scripts/*.mjs",
