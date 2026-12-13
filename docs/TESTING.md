@@ -43,3 +43,18 @@ existente para generar capturas. Se ensayan dos sesiones, creación, edición,
 historial, restauración, temas, permisos e invitaciones. Axe evalúa reglas
 automatizables A y AA en cinco estados. Se comprueba ancho 375, Escape y Enter.
 No acredita WCAG completa, compatibilidad con lectores de pantalla ni hardware real.
+
+### Ejecución 004
+
+npm run db:dev inicializa el esquema y aplica migraciones locales. npm start
+usa la configuración de desarrollo. npm run test:d1 y npm run test:browser usan
+otra configuración y carpetas temporales. La base de actualización contiene un
+evento anterior. No debe considerarse una copia de todas las versiones históricas.
+
+npm run verify ejecuta 49 pruebas. checkJs estricto cubre input.js, credentials.js
+y blocks.js. Las propiedades generativas prueban reglas, puntuaciones, equipos,
+ciclos y CSS inválido. El ensayo de D1 mide 30 lecturas en cinco grupos de seis
+sin umbral de latencia. Incluye registro simultáneo y guardado editorial concurrente.
+El arbitraje se caracteriza con SQLite en memoria. El navegador recorre ocho estados
+con Axe, exportación JSON, diseño de portafolio y simulación. No equivale a un
+ensayo de carga distribuido ni a una auditoría manual completa de accesibilidad.

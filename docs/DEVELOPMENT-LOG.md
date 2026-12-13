@@ -67,3 +67,25 @@ Se aisló la ejecución de Wrangler en una copia temporal de los archivos de apl
 [Ejemplo](evidence/003/demo.png) · [Diálogo](evidence/003/dialogo.png) ·
 [Vista previa](evidence/003/vista.png). Datos ficticios, sin cuentas de producción.
 No se autorizaron gastos, despliegues, fusiones ni migraciones remotas.
+
+## Ejecución 004 · 2026-12-13
+
+[PR 4](https://github.com/Raiknor/Neos-origo---Pointing-/pull/4) candidato
+directo a dev/ecosystem-builder. Los originales permanecen abiertos. Línea base
+de 35 pruebas reproducida. Sin fusiones, datos reales, migraciones remotas,
+despliegues ni servicios contratados.
+
+- 919c113 · árboles equivalentes y configuraciones de desarrollo y prueba.
+- b2e5629 · credenciales versionadas, rotación y guardas de aprobación.
+- 0894e98 y b0ca2f3 · caracterización y extracción de votación.
+- eca9c93 y b5016e5 · bloques, roles, versiones privadas y editor visual.
+- 35bdd52 · simulador generativo y cuadro de eliminación.
+- 6524b9f y 5d4d9f2 · réplicas atómicas, expiración y cuotas de jueces.
+
+49 pruebas satisfactorias en Node 22 y npm audit sin avisos en la ejecución local.
+D1 local confirmó que una de dos escrituras concurrentes obtiene conflicto,
+la retirada impide consultar la versión pública y la baja elimina el acceso.
+Una muestra de 30 lecturas tardó 101 ms. No es una garantía de rendimiento.
+Playwright y Axe completaron ocho estados sin infracciones detectadas.
+[Editor](evidence/004/portafolio.png) · [Móvil](evidence/004/portafolio-movil.png)
+· [Laboratorio](evidence/004/laboratorio.png).

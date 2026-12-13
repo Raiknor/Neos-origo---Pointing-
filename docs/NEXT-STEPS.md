@@ -1,11 +1,12 @@
-# Reanudación desde 003
+# Reanudación desde 004
 
-1. Comprobar los tres PR en borrador y leer INTEGRATION.md. No fusionar, desplegar
-   ni recrear commits ya publicados. Repetir TESTING.md con datos ficticios.
-2. Validar manualmente foco, lector de pantalla y contraste en todos los temas.
-   Revisar estados de error y edición concurrente. El estudio permite cambiar títulos
-   y estructura, aún no edita contenido específico de galerías, enlaces o perfiles.
-3. Añadir paginación de equipos y solicitudes, retención de historial y flujo de
-   publicación editorial. Revisar aprobación humana con responsables designados.
-4. Ampliar pruebas de carga y recuperación de resultados, protección de arbitraje
-   y consentimiento de perfiles antes de cualquier piloto. Ver MASTER-ROADMAP.md.
+1. Revisar [consolidación](CONSOLIDATION.md), confirmar referencias y CI del PR 4.
+   Mantener los originales abiertos. No fusionar sin decisión del fundador.
+2. Ampliar cobertura de permisos editoriales en navegador. Añadir indicación
+   persistente del rol concedido, revisión de cambios antes de publicar, paginación,
+   recuperación tras conflicto y gestión de imágenes propias con consentimiento.
+3. Validar accesibilidad manual, cuotas en recintos compartidos, coste por voto y
+   restauración aislada. Acordar retención, designación de revisores y privacidad.
+4. Contrastar ejemplos de Format Lab con organizadores. Preparar ligas, grupos
+   y doble eliminación con pruebas antes de conectar eventos. Mantener separado
+   el arbitraje real y no inferir equivalencia oficial.

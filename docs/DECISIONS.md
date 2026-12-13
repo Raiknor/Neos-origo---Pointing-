@@ -41,3 +41,16 @@ Inventario 003 verificado en npm y fijado en package-lock. Wrangler 4.173.1
 y Playwright 1.66.0 (Apache-2.0), axe-core 4.14.1 (MPL-2.0). Solo desarrollo.
 Gitleaks CLI 8.30.1 MIT descargado desde su publicación oficial para Linux x64,
 con SHA-256 contrastado con el activo. No se usa una acción de pago.
+
+007 · Un solo candidato hacia desarrollo conserva los quince commits originales.
+Ver [evidencia de consolidación](CONSOLIDATION.md). Ninguna fusión automática.
+
+008 · Separar instantáneas de portafolio de la estructura de nodos existente.
+La publicación mueve un puntero, guardar no publica. Los temas se guardan con
+cada documento y se puede recuperar exclusivamente su diseño. Permisos editoriales
+limitados a dos capacidades y reservada la publicación al propietario. Los bloques
+pueden duplicarse en un documento. Se aplaza una biblioteca entre espacios.
+
+009 · Separar judging.js y replica.js tras caracterizar arena. Bajar su presupuesto
+de 116 a 87 decisiones. Comprobar el simulador en el navegador sin conectarlo al
+motor oficial. Una simulación de eliminación simple no valida un formato oficial.

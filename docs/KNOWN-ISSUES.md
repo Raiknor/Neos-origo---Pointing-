@@ -1,16 +1,16 @@
-# Riesgos pendientes · 002
+# Riesgos pendientes · 004
 
-- El alta de organizaciones exige revisión en la rama 002. Falta validar designaciones, nombres históricos duplicados y rechazados, paginación de solicitudes y acceso mediante teclado.
-- Registro, login, organizaciones y ecosistemas tienen límite de borde. Falta control general y de arbitraje. Revisar
-  concurrencia de registro, expiración y rotación de sesiones y códigos, votos
-  durante cierre y publicación. No hay prueba de carga ni recuperación real.
-- Revisar consentimiento en profiles, resultados y scouting antes de ampliar
-  descubrimiento. Configuración JSON de nodos sin esquema específico de renderer.
-  La baja registra actor, destinatario y rol desde 0010. Falta política
-  de retención para invitaciones y sesiones caducadas.
-- arena concentra 116 decisiones medidas. Extraer transiciones con pruebas de
-  caracterización. Interfaz histórica embebida en cadenas, sin validación WCAG ni rendimiento.
-  Algunos datos heredados no tienen claves externas a users. Validar integridad y
-  compatibilidad de tablas preexistentes antes de considerar una migración real.
-- La revisión local cubre rutas y esquema, no certifica ausencia de defectos.
-  Falta confirmar filtros externos de despliegue y la última versión de nube.
+- Confirmar designación de revisores, gestión de nombres históricos duplicados,
+  consentimiento de perfiles, scouting y resultados antes del piloto.
+- La estructura histórica de espacios públicos se ve al guardar. El nuevo flujo
+  editorial protege exclusivamente el portafolio. La retirada no borra copias
+  descargadas. Faltan paginación e historial público de decisiones editoriales.
+- Las cuotas de autenticación aún pueden afectar a una red compartida. Medir
+  coste D1 y colisiones de sondeos en eventos grandes. El coste PBKDF2 no aumentó.
+- La política de retención propuesta requiere aprobación. No hay restauración
+  probada de una base productiva ni revisión de todas las variantes de datos antiguos.
+- Arena sigue siendo compleja. Falta ensayar cierres y reasignaciones bajo carga
+  distribuida. El simulador no procesa votos oficiales.
+- Verificar lectores de pantalla y dispositivos reales. La interfaz original
+  sigue embebida en cadenas. Las URL externas de imágenes requieren control de
+  derechos y procedencia. No existe un sistema de almacenamiento de archivos.
