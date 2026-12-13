@@ -1,4 +1,5 @@
 import {auth} from './auth.js';
+import {ecosystems} from './ecosystems.js';
 import {admin} from './admin.js';
 import {arena} from './arena.js';
 import {html,css,client} from './ui.js';
@@ -15,6 +16,7 @@ const route=path.slice(5);if(route==='health'){await db.prepare('SELECT 1').firs
 if(route==='public'&&req.method==='GET')return json({events:(await db.prepare("SELECT e.title,e.status,o.name organization FROM events e JOIN organizations o ON o.id=e.organization_id WHERE e.status IN ('live','completed') ORDER BY e.created_at DESC LIMIT 100").all()).results});
 const cookie=req.headers.get('Cookie')?.match(/(?:^|; )neos_session=([^;]+)/)?.[1];const digest=cookie?await hash(cookie):null;const user=digest?await db.prepare('SELECT u.id,u.display_name,u.role FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?').bind(digest,Date.now()).first():null;
 const authResult=await auth({db,route,req,user,digest,hash,token,derive,json,clean});if(authResult)return authResult;
+const ecosystemResult=await ecosystems({db,route,req,user,json});if(ecosystemResult)return ecosystemResult;
 const adminResult=await admin({db,route,req,user,json,clean});if(adminResult)return adminResult;
 const arenaResult=await arena({db,route,req,user,hash,token,json});if(arenaResult)return arenaResult;
 if(!user)return json({error:'Inicia sesión'},401);
