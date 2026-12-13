@@ -2,8 +2,8 @@
 
 1. Constructor en desarrollo. Creación, descubrimiento, módulos jerárquicos,
    invitación y baja por API validados localmente. En 002 se añaden edición versionada,
-   orden, archivo recuperable e historial por API. Pendientes roles configurables, interfaz
-   móvil, temas seguros, publicación explícita, extensiones y exportación.
+   orden, archivo recuperable e historial por API. 003 añade interfaz
+   móvil y tres temas. Pendientes roles configurables, publicación explícita, extensiones y exportación.
 2. Eventos y arbitraje parciales. Resolver aprobación humana y consentimiento,
    ensayar simultaneidad y recuperación. Añadir calendario, cupos, asistencia,
    códigos, funciones de escenario, mapas, resultados exportables y sincronización.

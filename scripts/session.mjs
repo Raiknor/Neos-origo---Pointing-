@@ -55,6 +55,11 @@ await call(invite, 400, { recipient, role: "owner" }, next);
 const first = await (await call(invite, 201, { recipient }, next)).json();
 await call(invite + "/" + first.id + "/cancel", 200, {}, next);
 await call(invite + "/" + first.id + "/accept", 404, {}, guest);
+const declined = await (await call(invite, 201, { recipient }, next)).json();
+const pending = invite + "/" + declined.id;
+await call(pending + "/decline", 404, {}, next);
+await call(pending + "/decline", 200, {}, guest);
+await call(pending + "/accept", 404, {}, guest);
 const issued = await (
   await call(invite, 201, { recipient, role: "editor" }, next)
 ).json();

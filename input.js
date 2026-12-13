@@ -1,3 +1,4 @@
+/** @param {Request} req @returns {Promise<Record<string,unknown>|null>} */
 export async function body(req) {
   const length = Number(req.headers.get("Content-Length") || 0);
   if (length > 16384) return null;
@@ -30,12 +31,14 @@ export async function body(req) {
 }
 
 export class InvalidInput extends Error {}
+/** @param {Request} req @returns {Promise<Record<string,unknown>|null>} */
 export async function readObject(req) {
   const value = await body(req);
   if (!value) throw new InvalidInput();
   return value;
 }
 
+/** @param {Request} req @param {string} origin */
 export function checkOrigin(req, origin) {
   return (
     ["GET", "HEAD", "OPTIONS"].includes(req.method) ||

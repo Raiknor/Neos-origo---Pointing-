@@ -29,3 +29,15 @@ con revisión manual. No sustituir controles de autorización por validación cl
 modificación y conservar la instantánea previa en una transacción. No purgar
 historial sin política de retención y autorización. Las ediciones de espacios
 públicos son visibles inmediatamente, por lo que sigue pendiente un flujo editorial.
+
+006 · Mantener el presupuesto de decisiones propio. La expresión histórica ya
+reconocía ArrowFunctionExpression por sufijo. Ahora se enumeran nodos explícitos
+y se verifica el límite incluso en flechas anidadas. ESLint cubre errores semánticos
+y checkJs estricto empieza por input.js. Fast-check prueba propiedades de entradas
+y árboles. Prettier sigue en archivos acotados. No se rebajan límites heredados.
+
+Inventario 003 verificado en npm y fijado en package-lock. Wrangler 4.173.1
+(MIT o Apache-2.0), ESLint 10.17.0 y fast-check 4.11.0 (MIT), TypeScript 7.0.2
+y Playwright 1.66.0 (Apache-2.0), axe-core 4.14.1 (MPL-2.0). Solo desarrollo.
+Gitleaks CLI 8.30.1 MIT descargado desde su publicación oficial para Linux x64,
+con SHA-256 contrastado con el activo. No se usa una acción de pago.

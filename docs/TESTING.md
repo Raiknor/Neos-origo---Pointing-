@@ -26,3 +26,20 @@ de aprobación, límites, auditoría y árbol. npm run test:d1 también verifica
 que no se puede crear una organización implícitamente, el listado de miembros,
 los conflictos de jerarquía y el historial. No confundir el ensayo de API con
 pruebas de interfaz. La aprobación positiva y el contador se probaron en SQLite.
+
+### Ejecución 003 (sustituye las referencias a Wrangler externo y herramientas pendientes)
+
+Node 22.19 o superior compatible con las herramientas. Desde la raíz usar
+npm ci --ignore-scripts, bash scripts/secrets.sh, npm run verify, npm run test:d1
+y npm run test:browser. Los dos últimos crean directorios desechables, ejecutan
+Wrangler local fijado por npm, prueban instalación limpia, segunda pasada y
+actualización de una organización verificada con un evento ficticio preexistente.
+Se espera que conserve el evento y requiera revisión. La limpieza detiene el
+proceso de prueba y retira la copia temporal al salir. No usar datos reales.
+
+Playwright usa Chromium del sistema o CHROME_BIN con la ruta de Chrome local.
+En CI se usa Google Chrome del runner. EVIDENCE puede indicar un directorio
+existente para generar capturas. Se ensayan dos sesiones, creación, edición,
+historial, restauración, temas, permisos e invitaciones. Axe evalúa reglas
+automatizables A y AA en cinco estados. Se comprueba ancho 375, Escape y Enter.
+No acredita WCAG completa, compatibilidad con lectores de pantalla ni hardware real.
