@@ -11,7 +11,6 @@ import {arena} from './arena.js';
 import {html,css,client} from './ui.js';
 const enc=new TextEncoder();const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
 const hash=async s=>hex(await crypto.subtle.digest('SHA-256',enc.encode(s)));
-async function derive(p,s){const k=await crypto.subtle.importKey('raw',enc.encode(p),'PBKDF2',false,['deriveBits']);return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(s),iterations:100000,hash:'SHA-256'},k,256))}
 const token=()=>crypto.randomUUID()+crypto.randomUUID();
 const json=(x,status=200,headers={})=>Response.json(x,{status,headers:{'Cache-Control':'no-store',...headers}});
 const clean=(x,n)=>typeof x==='string'?x.trim().slice(0,n):'';
@@ -20,9 +19,9 @@ const db=env.DB;try{
 if(!checkOrigin(req,url.origin))return json({error:'Origen no permitido'},403);
 const route=path.slice(5);if(route==='health'){await db.prepare('SELECT 1').first();return json({ok:true})}
 if(route==='public'&&req.method==='GET')return json({events:(await db.prepare("SELECT e.title,e.status,o.name organization FROM events e JOIN organizations o ON o.id=e.organization_id WHERE e.status IN ('live','completed') ORDER BY e.created_at DESC LIMIT 100").all()).results});
-const limited=await limitAuth({db,req,route,hash,json});if(limited)return limited;
 const {user,digest}=await session(req,db);
-const authResult=await auth({db,route,req,user,digest,hash,token,derive,json,clean});if(authResult)return authResult;
+const limited=await limitAuth({db,req,route,hash,json,user});if(limited)return limited;
+const authResult=await auth({db,route,req,user,digest,hash,token,json,clean});if(authResult)return authResult;
 for (const handler of [settings,membership,nodeActions,ecosystems]) {
   const result = await handler({db,route,req,user,json});
   if(result) return result;

@@ -19,6 +19,7 @@ function fixture(t) {
   sql.exec(`INSERT INTO organizations(id,owner_user_id,name,slug,verified) VALUES('old','owner','Old','old',1);
     INSERT INTO events(id,title,organization_id) VALUES('history','Past','old');`);
   sql.exec(readFileSync("migrations/0008_organizations.sql", "utf8"));
+  sql.exec(readFileSync("migrations/0012_approval_guards.sql", "utf8"));
   sql.exec(
     "INSERT INTO organization_reviewers VALUES('manager','manager'),('owner','founder')",
   );
@@ -123,4 +124,49 @@ test("application quota and account controls", async (t) => {
   }
   assert.match(html, /id="requestOrg"/);
   assert.doesNotThrow(() => new Function(client));
+});
+test("storage rejects preapproved applications, new organizations and events without review", (t) => {
+  const { sql } = fixture(t);
+  assert.throws(
+    () =>
+      sql.exec(
+        "INSERT INTO organizations(id,name,slug,owner_user_id,verified) VALUES('x','X','x','admin',1)",
+      ),
+    /requires approval/,
+  );
+  assert.throws(
+    () =>
+      sql.exec(
+        "INSERT INTO organization_requests VALUES('x','owner','X',0,'approved','manager',1,1)",
+      ),
+    /pending/,
+  );
+  assert.throws(
+    () =>
+      sql.exec(
+        "INSERT INTO events(id,organization_id,title) VALUES('x','old','X')",
+      ),
+    /requires approval/,
+  );
+  assert.throws(
+    () =>
+      sql.exec(
+        "UPDATE organization_requests SET applicant='admin' WHERE id='old'",
+      ),
+    /immutable/,
+  );
+});
+test("two decisions cannot both succeed", async (t) => {
+  const { call, sql } = fixture(t);
+  const results = await Promise.all(
+    ["approved", "rejected"].map((decision) =>
+      call("manager", "organizations/review", {
+        id: "old",
+        decision,
+        contacted: true,
+      }),
+    ),
+  );
+  assert.deepEqual(results.map((r) => r.status).sort(), [200, 404]);
+  assert.equal(sql.prepare("SELECT count(*) n FROM audit_log").get().n, 1);
 });

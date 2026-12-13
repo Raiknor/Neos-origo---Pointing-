@@ -17,11 +17,12 @@ test("shared login and registration quota resets and separates sources", async (
     }),
     batch: (ops) => ops.map((op) => op()),
   };
-  const call = (route, ip = "192.0.2.1", time = 1000) =>
+  const call = (route, ip = "192.0.2.1", time = 1000, user) =>
     limitAuth(
       {
         db,
         route,
+        user,
         hash: (s) => createHash("sha256").update(s).digest("hex"),
         json: (body, status, headers) =>
           Response.json(body, { status, headers }),
@@ -42,6 +43,16 @@ test("shared login and registration quota resets and separates sources", async (
     assert.equal(await call("ecosystems/space/nodes"), undefined);
   assert.equal((await call("ecosystems")).status, 429);
   assert.equal(await call("organizations"), undefined);
+  for (let i = 0; i < 24; i++)
+    assert.equal(
+      await call("events", "192.0.2.1", 1000, { id: "a" }),
+      undefined,
+    );
+  assert.equal(
+    (await call("events", "192.0.2.1", 1000, { id: "a" })).status,
+    429,
+  );
+  assert.equal(await call("events", "192.0.2.1", 1000, { id: "b" }), undefined);
   assert.equal(await call("login", "192.0.2.1", 60000), undefined);
   const rows = sql.prepare("SELECT bucket FROM auth_limits").all();
   assert.equal(rows.length, 1);

@@ -134,3 +134,29 @@ assert.equal(
 console.log(
   "D1 local: edición, ciclos, archivo, restauración e historial correctos",
 );
+const replacement = (await call("login", 200, account, next)).headers
+  .get("set-cookie")
+  .split(";")[0];
+await call(route, 404, undefined, next);
+await call(route, 200, undefined, replacement);
+const race = { ...account, email: "parallel@example.invalid" };
+const registrations = await Promise.all(
+  [1, 2].map(() =>
+    fetch(origin + "/api/register", {
+      method: "POST",
+      headers: { origin, "Content-Type": "application/json" },
+      body: JSON.stringify(race),
+    }),
+  ),
+);
+assert.deepEqual(registrations.map((r) => r.status).sort(), [200, 400]);
+const start = performance.now();
+for (let i = 0; i < 5; i++)
+  await Promise.all(
+    Array.from({ length: 6 }, () => call(route, 200, undefined, replacement)),
+  );
+console.log(
+  "D1 local: rotación, registro concurrente y 30 lecturas en " +
+    Math.round(performance.now() - start) +
+    " ms",
+);
