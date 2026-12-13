@@ -1,3 +1,4 @@
+import {limitAuth} from './limits.js';
 import {organizations} from './organizations.js';
 import {membership} from './membership.js';
 import {InvalidInput,checkOrigin} from './input.js';
@@ -17,6 +18,7 @@ const db=env.DB;try{
 if(!checkOrigin(req,url.origin))return json({error:'Origen no permitido'},403);
 const route=path.slice(5);if(route==='health'){await db.prepare('SELECT 1').first();return json({ok:true})}
 if(route==='public'&&req.method==='GET')return json({events:(await db.prepare("SELECT e.title,e.status,o.name organization FROM events e JOIN organizations o ON o.id=e.organization_id WHERE e.status IN ('live','completed') ORDER BY e.created_at DESC LIMIT 100").all()).results});
+const limited=await limitAuth({db,req,route,hash,json});if(limited)return limited;
 const {user,digest}=await session(req,db);
 const authResult=await auth({db,route,req,user,digest,hash,token,derive,json,clean});if(authResult)return authResult;
 const membershipResult=await membership({db,route,req,user,json});if(membershipResult)return membershipResult;
