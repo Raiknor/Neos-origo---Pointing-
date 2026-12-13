@@ -1,12 +1,11 @@
-# Reanudación desde 002
+# Reanudación desde 003
 
-1. Revisar git log y el PR 1 contra dev/ecosystem-builder. No mezclar los cinco
-   originales locales con la serie publicada de autoría técnica. La rama de 002
-   parte de 609a4d2. Repetir TESTING.md antes de proponer su revisión por separado.
-2. Validar con responsables la designación de revisores, probar el panel con teclado
-   y lector de pantalla, revisar rechazo de organizaciones heredadas y alertas.
-3. Completar gestión de roles, rechazo de invitaciones, paginación y retención.
-   Probar carga y cuotas en redes compartidas. Ningún ensayo en producción.
-4. Construir la interfaz visual accesible sobre node-actions.js con recuperación
-   ante conflictos. Añadir pruebas generativas de jerarquías e historial, después
-   Playwright y Axe. Ver MASTER-ROADMAP.md.
+1. Comprobar los tres PR en borrador y leer INTEGRATION.md. No fusionar, desplegar
+   ni recrear commits ya publicados. Repetir TESTING.md con datos ficticios.
+2. Validar manualmente foco, lector de pantalla y contraste en todos los temas.
+   Revisar estados de error y edición concurrente. El estudio permite cambiar títulos
+   y estructura, aún no edita contenido específico de galerías, enlaces o perfiles.
+3. Añadir paginación de equipos y solicitudes, retención de historial y flujo de
+   publicación editorial. Revisar aprobación humana con responsables designados.
+4. Ampliar pruebas de carga y recuperación de resultados, protección de arbitraje
+   y consentimiento de perfiles antes de cualquier piloto. Ver MASTER-ROADMAP.md.

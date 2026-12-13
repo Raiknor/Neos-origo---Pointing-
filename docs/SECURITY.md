@@ -25,3 +25,8 @@ caducados se purgan por lotes con tráfico posterior. Sin CF-Connecting-IP no se
 aplica esta defensa. No confiar en esta cabecera fuera del borde de Cloudflare.
 Revisar redes compartidas, ráfagas entre ventanas y coste de escritura antes del piloto.
 El sistema de designación de revisores arranca vacío, sin permisos implícitos.
+
+003 · Además de autenticación, cada familia de escrituras POST en organizations
+y ecosystems usa su propio presupuesto de 30 por minuto por origen de borde.
+GET, cierre de sesión y arbitraje no comparten esos contadores. Las operaciones
+del estudio se autorizan en el servidor aun cuando se oculten botones.

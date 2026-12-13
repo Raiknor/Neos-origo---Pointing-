@@ -45,3 +45,14 @@ GET sobre el sufijo history devuelve hasta 50 estados anteriores con el actor
 que los sustituyó. GET /api/ecosystems/:space/archive lista archivados.
 Los archivados cuentan para el límite de 500. El historial y archivo requieren
 permisos de edición. Nunca usar como HTML el contenido recibido.
+
+## Estudio 003
+
+Wrangler sirve public/studio/ como archivos estáticos propios, sin exponer el
+repositorio. studio.js orquesta la API y dom.js crea controles mediante textContent.
+Sin sesión se muestra un ejemplo fijo. El panel de eventos enlaza al estudio.
+POST /api/ecosystems/:id/settings requiere propietario y valida nombre, descripción
+y tema de lista cerrada (origo, ocean, forest). No cambia visibilidad ni admite CSS
+del usuario. GET /api/ecosystems/:id/outbox solo devuelve invitaciones pendientes
+al propietario. POST /api/ecosystems/:id/invites/:invite/decline solo admite la
+cuenta destinataria. La auditoría registra la cancelación y su actor.

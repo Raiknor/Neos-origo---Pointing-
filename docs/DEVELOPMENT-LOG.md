@@ -45,3 +45,25 @@ Rama local dev/organization-approval-002 separada de la auditoría anterior.
 Node 22, npm ci, npm run verify, 31 pruebas sin omisiones, cero avisos de npm audit.
 Wrangler 4.173.1 y D1 local con dos pasadas. Sin pruebas de navegador, cambios
 en producción ni gastos contratados. Sin CI remota para esta segunda rama.
+
+## Ejecución 003 · 2026-12-13
+
+[PR 2](https://github.com/Raiknor/Neos-origo---Pointing-/pull/2) conserva
+los seis commits originales hasta 57d3b11. CI correcta para
+[push](https://github.com/Raiknor/Neos-origo---Pointing-/actions/runs/49090134184)
+y [PR](https://github.com/Raiknor/Neos-origo---Pointing-/actions/runs/49090139623).
+Consultar [integración](INTEGRATION.md) antes de reconciliar una serie.
+
+[PR 3](https://github.com/Raiknor/Neos-origo---Pointing-/pull/3) parte de 57d3b11.
+7b93895 incorporó CI local de D1 y controles. 483b74c añadió el estudio y
+[prueba de navegador en CI](https://github.com/Raiknor/Neos-origo---Pointing-/actions/runs/49090784299).
+0bd1fd2 añadió rechazo voluntario y prueba generativa. 35 pruebas locales,
+incluidos 50 casos de tamaño UTF-8 y 80 pares de índices en una cadena de 20 nodos.
+Las pruebas detectaron supuestos de orden en ciclos y posiciones empatadas.
+Se corrigieron los selectores para identificar el módulo por título.
+Se aisló la ejecución de Wrangler en una copia temporal de los archivos de aplicación.
+
+[Escritorio](evidence/003/escritorio.png) · [Móvil](evidence/003/movil.png) ·
+[Ejemplo](evidence/003/demo.png) · [Diálogo](evidence/003/dialogo.png) ·
+[Vista previa](evidence/003/vista.png). Datos ficticios, sin cuentas de producción.
+No se autorizaron gastos, despliegues, fusiones ni migraciones remotas.
