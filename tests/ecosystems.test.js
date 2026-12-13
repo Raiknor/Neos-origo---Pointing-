@@ -69,3 +69,15 @@ test('rejects invalid or oversized input',async t=>{
   const e=await create(alice,'A');
   for(const data of [{title:'X',kind:'script'},{title:'X',position:-1},{title:'X',config:[]},{title:'X',config:{text:'x'.repeat(5000)}}]) assert.equal((await call('ecosystems/'+e.id+'/nodes',alice,data)).status,400);
 });
+
+test('only owner_id grants ownership, including when a global admin has a stale owner row', async t=>{
+  const {call,create,sqlite}=fixture(t);
+  const space=await create(alice,'Solo');
+  const other={...bob,role:'admin'};
+  sqlite.prepare("INSERT INTO ecosystem_members VALUES(?,?,'owner')").run(space.id,bob.id);
+  const route='ecosystems/'+space.id;
+  assert.equal((await call(route,other)).status,404);
+  assert.equal((await call(route+'/nodes',other,{title:'X'})).status,404);
+  assert.deepEqual((await (await call('ecosystems',other)).json()).ecosystems,[]);
+  assert.equal((await (await call(route,alice)).json()).ecosystem.role,'owner');
+});
