@@ -3,12 +3,18 @@ export async function limitAuth(
   { db, req, route, hash, json },
   now = Date.now(),
 ) {
-  if (req.method !== "POST" || !["login", "register"].includes(route)) return;
+  if (req.method !== "POST") return;
+  const scope = ["login", "register"].includes(route)
+    ? "auth"
+    : route.split("/")[0];
+  if (!["auth", "organizations", "ecosystems"].includes(scope)) return;
   const source = req.headers.get("CF-Connecting-IP");
   if (!source) return;
   const window = 60000;
   const expires = now - (now % window) + window;
-  const key = await hash(expires + "|" + source);
+  const key = await hash(
+    (scope === "auth" ? "" : scope + "|") + expires + "|" + source,
+  );
   const [, write] = await db.batch([
     db
       .prepare(

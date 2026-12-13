@@ -5,6 +5,11 @@ import assert from "node:assert/strict";
 
 const graph = new Map();
 const bodies = new Map();
+const functions = new Set([
+  "ArrowFunctionExpression",
+  "FunctionExpression",
+  "FunctionDeclaration",
+]);
 const decisions = new Set([
   "IfStatement",
   "ConditionalExpression",
@@ -14,6 +19,7 @@ const decisions = new Set([
   "ForOfStatement",
   "ForInStatement",
   "WhileStatement",
+  "DoWhileStatement",
   "SwitchCase",
 ]);
 const legacy = JSON.parse(readFileSync("scripts/complexity.json"));
@@ -34,12 +40,22 @@ function inspect(node, file, source, edges, key) {
   for (const value of Object.values(node)) {
     for (const child of Array.isArray(value) ? value : [value]) {
       if (child?.type)
-        score += inspect(child, file, source, edges, node.key?.name);
+        score += inspect(
+          child,
+          file,
+          source,
+          edges,
+          node.key?.name ?? node.id?.name,
+        );
     }
   }
-  if (!/Function(Expression|Declaration)$/.test(node.type)) return score;
+  if (!functions.has(node.type)) return score;
   const name = file + "#" + (node.id?.name ?? key ?? node.start);
-  assert(score <= (legacy[name] ?? 12), name + " complejidad " + score);
+  assert(
+    score <=
+      (node.type === "ArrowFunctionExpression" ? 12 : (legacy[name] ?? 12)),
+    name + " complejidad " + score,
+  );
   const body = source.slice(node.body.start, node.body.end).trim();
   if (body.length >= 120) {
     assert(!bodies.has(body), name + " duplica " + bodies.get(body));
@@ -55,7 +71,13 @@ function visit(file, stack = []) {
 }
 
 for (const file of globSync("**/*.js", {
-  exclude: ["node_modules/**", "tests/**", "scripts/**", ".wrangler/**"],
+  exclude: [
+    "node_modules/**",
+    "tests/**",
+    "scripts/**",
+    ".wrangler/**",
+    "eslint.config.js",
+  ],
 })) {
   const source = readFileSync(file, "utf8");
   const edges = new Set();

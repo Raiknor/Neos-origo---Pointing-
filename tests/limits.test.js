@@ -38,6 +38,10 @@ test("shared login and registration quota resets and separates sources", async (
   assert.equal(blocked.headers.get("Retry-After"), "59");
   assert.equal(await call("login", "192.0.2.2"), undefined);
   assert.equal(await call("logout"), undefined);
+  for (let i = 0; i < 30; i++)
+    assert.equal(await call("ecosystems/space/nodes"), undefined);
+  assert.equal((await call("ecosystems")).status, 429);
+  assert.equal(await call("organizations"), undefined);
   assert.equal(await call("login", "192.0.2.1", 60000), undefined);
   const rows = sql.prepare("SELECT bucket FROM auth_limits").all();
   assert.equal(rows.length, 1);
