@@ -12,12 +12,11 @@ export async function limitAuth(ctx, now = Date.now()) {
       "admin",
       "arena",
       "events",
-      "judge",
     ].includes(scope)
   )
     return;
   const source = req.headers.get("CF-Connecting-IP");
-  if (user && scope !== "auth" && scope !== "judge") {
+  if (user && scope !== "auth") {
     const account = await consume(ctx, scope + ":account", user.id, now);
     if (account) return account;
     if (source)
@@ -56,4 +55,21 @@ export async function consume(
       "Retry-After": String(Math.ceil((expires - now) / 1000)),
     });
   }
+}
+
+// Keep device polling and ballots on separate budgets at shared venues.
+export async function limitJudge(ctx, assignment, voting, now = Date.now()) {
+  const source = ctx.req.headers.get("CF-Connecting-IP");
+  if (!source) return;
+  if (!assignment) return consume(ctx, "judge:invalid", source, now);
+  const scope = voting ? "judge:vote" : "judge:read";
+  const blocked = await consume(ctx, scope, assignment, now);
+  if (blocked) return blocked;
+  return consume(
+    ctx,
+    scope + ":origin",
+    assignment + "|" + source,
+    now,
+    voting ? 12 : 30,
+  );
 }

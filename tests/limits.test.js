@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { limitAuth } from "../limits.js";
+import { limitAuth, limitJudge } from "../limits.js";
 
 test("shared login and registration quota resets and separates sources", async (t) => {
   const sql = new DatabaseSync(":memory:");
@@ -53,6 +53,24 @@ test("shared login and registration quota resets and separates sources", async (
     429,
   );
   assert.equal(await call("events", "192.0.2.1", 1000, { id: "b" }), undefined);
+  const judge = (id, vote) =>
+    limitJudge(
+      {
+        db,
+        hash: (s) => createHash("sha256").update(s).digest("hex"),
+        req: new Request("https://test.invalid", {
+          headers: { "CF-Connecting-IP": "192.0.2.1" },
+        }),
+        json: (_, status) => status,
+      },
+      id,
+      vote,
+      1000,
+    );
+  for (let i = 0; i < 12; i++) assert.equal(await judge("a", true), undefined);
+  assert.equal(await judge("a", true), 429);
+  assert.equal(await judge("a", false), undefined);
+  assert.equal(await judge("b", true), undefined);
   assert.equal(await call("login", "192.0.2.1", 60000), undefined);
   const rows = sql.prepare("SELECT bucket FROM auth_limits").all();
   assert.equal(rows.length, 1);

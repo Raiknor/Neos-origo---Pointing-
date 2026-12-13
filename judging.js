@@ -1,3 +1,4 @@
+import { limitJudge } from "./limits.js";
 import { readObject } from "./input.js";
 export async function judge({ req, db, hash, one, rows, fail, json, id }) {
   const b = await readObject(req);
@@ -7,6 +8,12 @@ export async function judge({ req, db, hash, one, rows, fail, json, id }) {
     await hash(b.code),
     new Date().toISOString(),
   );
+  const limited = await limitJudge(
+    { db, req, json, hash },
+    j?.id,
+    Boolean(b.votes),
+  );
+  if (limited) return limited;
   if (!j) return fail("Invitación inválida", 403);
   const participants = await rows(
     "SELECT c.id,c.stage_name,bc.side FROM battle_competitors bc JOIN competitors c ON c.id=bc.competitor_id WHERE bc.battle_id=? ORDER BY bc.side,bc.position",
