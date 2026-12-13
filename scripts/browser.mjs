@@ -9,6 +9,7 @@ const browser = await chromium.launch({
 });
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
 page.setDefaultTimeout(12000);
+await page.addInitScript({ path: "node_modules/axe-core/axe.min.js" });
 const errors = [];
 page.on("pageerror", (err) => errors.push(err.message));
 const click = (name) =>
@@ -16,7 +17,6 @@ const click = (name) =>
 const wait = (text) => page.getByText(text, { exact: true }).first().waitFor();
 const field = (name) => page.getByLabel(name, { exact: true });
 async function scan(name) {
-  await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
   const violations = await page.evaluate(async () =>
     (
       await window.axe.run(document, {
@@ -140,6 +140,36 @@ try {
     .waitFor({ state: "detached" });
   await guest.reload();
   await guest.getByText("Crea tu primer espacio", { exact: false }).waitFor();
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.getByRole("link", { name: "Portafolio" }).click();
+  await click("Añadir bloque");
+  await field("Título").fill("Rimas del Sur");
+  await field("Contenido").fill("Freestyle independiente · San José");
+  await click("Aplicar");
+  await page.locator("#kind").selectOption("section");
+  await click("Añadir bloque");
+  await field("Título").fill("La libreta");
+  await field("Contenido").fill(
+    "Versos escritos entre parques, buses y plazas.",
+  );
+  await click("Aplicar");
+  await page.getByText("Diseño", { exact: true }).click();
+  await page.locator("#color").fill("#702236");
+  await page.locator("#font").selectOption("serif");
+  await click("Guardar borrador");
+  await wait("Versión privada guardada.");
+  assert.equal(await page.locator("#publish").isVisible(), false);
+  await scan("portafolio");
+  await click("Vista previa");
+  await page.setViewportSize({ width: 375, height: 812 });
+  await click("Ancho móvil");
+  await scan("portafolio-movil");
+  await click("Volver a edición");
+  const downloaded = page.waitForEvent("download");
+  await click("Exportar JSON");
+  const download = await downloaded;
+  assert.equal(download.suggestedFilename(), "portafolio.json");
+  await download.delete();
   assert.deepEqual(errors, []);
   console.log("Colaboración y revocación verificadas");
 } catch (error) {

@@ -143,6 +143,7 @@ async function openSpace(id, tab = "Módulos") {
   tools.replaceChildren();
   for (const name of tabs)
     button(tools, name, () => openSpace(id, name), tab === name);
+  add(tools, "a", "Portafolio").href = "/portfolio/?space=" + id;
   const panel = document.createElement("div");
   view.replaceChildren(panel);
   if (tab === "Equipo") await team(panel, id);
@@ -295,8 +296,31 @@ async function team(panel, id) {
       "Enviar invitación",
     ),
   );
-  for (const m of members)
-    button(row(panel, m.user_id, roles[m.role]), "Retirar acceso", () =>
+  for (const m of members) {
+    const actions = row(panel, m.user_id, roles[m.role]);
+    button(actions, "Rol editorial", () =>
+      form(
+        "Permisos de portafolio",
+        [
+          ["label", "Nombre del rol", "Colaborador"],
+          [
+            "permission",
+            "Alcance",
+            "review",
+            [
+              ["review", "Leer borradores"],
+              ["edit", "Editar borradores"],
+              ["remove", "Eliminar permiso"],
+            ],
+          ],
+        ],
+        async (data) => {
+          await api(path + "/portfolio/role", { ...data, member: m.user_id });
+          el("notice").textContent = "Permiso editorial actualizado.";
+        },
+      ),
+    );
+    button(actions, "Retirar acceso", () =>
       form(
         "¿Retirar acceso a " + m.user_id + "?",
         [],
@@ -307,6 +331,7 @@ async function team(panel, id) {
         "Confirmar baja",
       ),
     );
+  }
   for (const i of invitations)
     button(
       row(panel, i.recipient, "Pendiente · " + roles[i.role]),

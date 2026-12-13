@@ -53,13 +53,18 @@ function field([key, title, value = "", options]) {
   const label = add(el("fields"), "label", title);
   const input = add(
     label,
-    options ? "select" : key === "description" ? "textarea" : "input",
+    options
+      ? "select"
+      : ["description", "content"].includes(key)
+        ? "textarea"
+        : "input",
   );
   if (options)
     for (const [id, text] of options) add(input, "option", text).value = id;
   input.name = key;
   input.required = !["description", "parent_id"].includes(key);
-  input.maxLength = key === "description" ? 1000 : 100;
+  input.maxLength =
+    key === "content" ? 7000 : key === "description" ? 1000 : 100;
   if (key === "position")
     Object.assign(input, { type: "number", min: 0, max: 100000 });
   input.value = value;

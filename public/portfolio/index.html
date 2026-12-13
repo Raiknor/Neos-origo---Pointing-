@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src https:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'"
+    />
+    <title>Portafolio · CAOS NOVA</title>
+    <link rel="stylesheet" href="/studio/studio.css" />
+    <link rel="stylesheet" href="page.css" />
+    <script type="module" src="page.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar wrap">
+        <strong>CAOS NOVA <small>BY NEOS ORIGO</small></strong
+        ><a href="/studio/">Volver al estudio</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <h1>Portafolio<span>.</span></h1>
+        <small id="version"></small>
+      </div>
+      <p id="notice" role="status">Cargando…</p>
+      <div id="workspaceGrid">
+        <aside hidden>
+          <h2>Composición</h2>
+          <div id="edit" hidden>
+            <label>Tipo de bloque<select id="kind"></select></label>
+            <button id="insert">Añadir bloque</button>
+            <details>
+              <summary>Diseño</summary>
+              <label
+                >Fondo personalizado<input
+                  id="color"
+                  type="color"
+                  value="#202020"
+              /></label>
+              <label
+                >Tipografía<select id="font">
+                  <option value="sans">Palo seco</option>
+                  <option value="serif">Editorial</option>
+                  <option value="mono">Monoespaciada</option>
+                </select></label
+              >
+              <label
+                >Distribución<select id="layout">
+                  <option value="list">Columna</option>
+                  <option value="grid">Cuadrícula</option>
+                </select></label
+              >
+              <label
+                >Espaciado<select id="spacing">
+                  <option>12</option>
+                  <option>24</option>
+                  <option>36</option>
+                </select></label
+              >
+            </details>
+            <button id="store">Guardar borrador</button>
+          </div>
+          <details id="history">
+            <summary>Versiones</summary>
+            <label
+              >Versión anterior<input id="old" type="number" min="1" value="1"
+            /></label>
+            <button id="reuse">Usar solo el diseño</button
+            ><button id="recover">Cargar copia</button>
+          </details>
+          <button id="export">Exportar JSON</button>
+          <div id="owner" hidden>
+            <button id="publish">Publicar versión</button>
+            <a id="link" hidden>Ver publicación</a>
+            <button id="withdraw" hidden>Retirar publicación</button>
+          </div>
+        </aside>
+        <section aria-label="Lienzo">
+          <div id="controls" hidden class="bar">
+            <button id="mobile">Ancho móvil</button
+            ><button id="desktop">Ancho completo</button
+            ><button id="preview">Vista previa</button>
+          </div>
+          <div id="canvas"></div>
+        </section>
+      </div>
+    </main>
+    <dialog aria-labelledby="dialogTitle">
+      <form>
+        <h2 id="dialogTitle"></h2>
+        <div id="fields"></div>
+        <p id="error" role="alert"></p>
+        <div class="bar">
+          <button type="button" id="cancel" class="secondary">Cancelar</button
+          ><button id="save">Guardar</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
