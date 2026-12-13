@@ -115,3 +115,18 @@ test("revocation after lookup aborts the entire ballot and malformed votes fail 
   assert.equal(sql.prepare("SELECT count(*) n FROM ballots").get().n, 0);
   assert.equal((await call("judge", ballot)).status, 403);
 });
+
+test("simultaneous requests cannot create two replicas from one completed tie", async (t) => {
+  const { call, ballot, sql } = setup(t);
+  ballot.votes[1].criteria = [8, 8];
+  assert.equal((await call("judge", ballot)).status, 200);
+  const next = () =>
+    call("arena/event/b/replica", { duration: 60 }, { id: "u" });
+  const results = await Promise.all([next(), next()]);
+  assert.deepEqual(results.map((r) => r.status).sort(), [200, 409]);
+  assert.equal(sql.prepare("SELECT count(*) n FROM rounds").get().n, 2);
+  assert.equal(
+    (await call("arena/event/b/publish", {}, { id: "u" })).status,
+    409,
+  );
+});
