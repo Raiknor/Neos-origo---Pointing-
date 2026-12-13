@@ -1,3 +1,4 @@
+import {membership} from './membership.js';
 import {readObject,InvalidInput,checkOrigin} from './input.js';
 import {auth} from './auth.js';
 import {ecosystems} from './ecosystems.js';
@@ -15,8 +16,9 @@ const db=env.DB;try{
 if(!checkOrigin(req,url.origin))return json({error:'Origen no permitido'},403);
 const route=path.slice(5);if(route==='health'){await db.prepare('SELECT 1').first();return json({ok:true})}
 if(route==='public'&&req.method==='GET')return json({events:(await db.prepare("SELECT e.title,e.status,o.name organization FROM events e JOIN organizations o ON o.id=e.organization_id WHERE e.status IN ('live','completed') ORDER BY e.created_at DESC LIMIT 100").all()).results});
-const cookie=req.headers.get('Cookie')?.match(/(?:^|; )neos_session=([^;]+)/)?.[1];const digest=cookie?await hash(cookie):null;const user=digest?await db.prepare('SELECT u.id,u.display_name,u.role FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?').bind(digest,Date.now()).first():null;
+const {user,digest}=await session(req,db);
 const authResult=await auth({db,route,req,user,digest,hash,token,derive,json,clean});if(authResult)return authResult;
+const membershipResult=await membership({db,route,req,user,json});if(membershipResult)return membershipResult;
 const ecosystemResult=await ecosystems({db,route,req,user,json});if(ecosystemResult)return ecosystemResult;
 const adminResult=await admin({db,route,req,user,json,clean});if(adminResult)return adminResult;
 const arenaResult=await arena({db,route,req,user,hash,token,json});if(arenaResult)return arenaResult;
@@ -25,3 +27,9 @@ if(route==='events'&&req.method==='GET')return json({events:(await db.prepare('S
 if(route==='events'&&req.method==='POST'){const b=await readObject(req),name=clean(b.organization,100),title=clean(b.title,100);if(!name||!title)return json({error:'Completa ambos nombres'},400);let o=await db.prepare('SELECT id FROM organizations WHERE owner_user_id=? AND name=?').bind(user.id,name).first();if(!o){o={id:crypto.randomUUID()};await db.prepare('INSERT INTO organizations(id,name,slug,owner_user_id) VALUES(?,?,?,?)').bind(o.id,name,o.id,user.id).run()}await db.prepare('INSERT INTO events(id,organization_id,title) VALUES(?,?,?)').bind(crypto.randomUUID(),o.id,title).run();return json({ok:true},201)}
 return json({error:'No encontrado'},404);
 }catch(e){if(e instanceof InvalidInput)return json({error:'Solicitud inválida'},400);console.error('Error interno del Worker');return json({error:'Error interno del servicio'},500)}}};
+async function session(req,db) {
+  const cookie=req.headers.get('Cookie')?.match(/(?:^|; )neos_session=([^;]+)/)?.[1];
+  const digest=cookie?await hash(cookie):null;
+  const user=digest?await db.prepare('SELECT u.id,u.display_name,u.role FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?').bind(digest,Date.now()).first():null;
+  return {user,digest};
+}
