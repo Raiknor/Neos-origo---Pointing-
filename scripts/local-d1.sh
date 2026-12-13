@@ -17,7 +17,8 @@ export HOME="$temp" WRANGLER_SEND_METRICS=false WRANGLER_HIDE_BANNER=true
 unset CLOUDFLARE_API_TOKEN CLOUDFLARE_API_KEY CF_API_TOKEN
 # Keep Wrangler bundles and local overrides isolated from the checkout.
 mkdir "$temp/app"
-cp -R -- *.js package.json wrangler.toml schema.sql migrations public "$temp/app/"
+cp -R -- *.js package.json schema.sql migrations public "$temp/app/"
+cp wrangler.test.toml "$temp/app/wrangler.toml"
 cd "$temp/app"
 
 wrangler d1 execute DB --local --persist-to "$temp" --file schema.sql >"$temp/schema.log"

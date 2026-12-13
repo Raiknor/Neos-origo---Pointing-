@@ -3,14 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "start": "wrangler dev --local",
+    "start": "wrangler dev --config wrangler.dev.toml --local",
     "check": "node --check worker.js && node --check auth.js && node --check admin.js && node --check arena.js && node --check ui.js && node --check ecosystems.js && node scripts/quality.js && npm run format:check && eslint . && tsc -p tsconfig.json",
     "deploy": "npm run check && npm test && npx wrangler deploy",
     "test": "node --test tests/*.test.js",
     "verify": "npm run check && npm test && npm audit --audit-level=high",
     "test:d1": "bash scripts/local-d1.sh",
     "format:check": "prettier --check organizations.js organization-ui.js membership.js node-actions.js input.js limits.js scripts/*.js scripts/*.mjs tests/approval.test.js tests/limits.test.js public/studio/* space-settings.js tests/quality.test.js",
-    "test:browser": "BROWSER_TEST=1 bash scripts/local-d1.sh"
+    "test:browser": "BROWSER_TEST=1 bash scripts/local-d1.sh",
+    "db:dev": "wrangler d1 execute DB --config wrangler.dev.toml --local --file schema.sql && wrangler d1 migrations apply DB --config wrangler.dev.toml --local"
   },
   "engines": {
     "node": ">=22"
