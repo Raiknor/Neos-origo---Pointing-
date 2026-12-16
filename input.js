@@ -38,10 +38,17 @@ export async function readObject(req) {
   return value;
 }
 
-/** @param {Request} req @param {string} origin */
-export function checkOrigin(req, origin) {
+/** @param {Request} req @param {string} origin
+ * @param {{APP_ENV?:string, PREVIEW_ORIGIN?:string}} env */
+export function checkOrigin(req, origin, env = {}) {
+  if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return true;
+  const source = req.headers.get("Origin");
+  if (source === origin) return true;
+  if (env.APP_ENV !== "development" || !source || source !== env.PREVIEW_ORIGIN)
+    return false;
+  if (!URL.canParse(source)) return false;
+  const url = new URL(source);
   return (
-    ["GET", "HEAD", "OPTIONS"].includes(req.method) ||
-    req.headers.get("Origin") === origin
+    url?.protocol === "https:" && url.origin === source && !source.includes("*")
   );
 }

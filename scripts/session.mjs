@@ -225,6 +225,14 @@ assert.equal(
 );
 await call(publicSpace + "/members/" + recipient + "/remove", 200, {}, creator);
 await call(art, 404, undefined, guest);
+await call(art + "/2", 404, undefined, guest);
+await call(art + "/save", 409, { revision: 2, document: data }, guest);
+const again = await (
+  await call(publicSpace + "/invites", 201, { recipient }, creator)
+).json();
+await call(publicSpace + "/invites/" + again.id + "/accept", 200, {}, guest);
+await call(art, 404, undefined, guest);
+await call(art + "/2", 404, undefined, guest);
 await call(art + "/withdraw", 200, {}, creator);
 await call(art + "/public", 404);
 const privateArt =

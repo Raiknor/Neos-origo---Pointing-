@@ -29,3 +29,25 @@ Las escrituras heredadas sobre eventos existentes requieren revisión separada.
 producción. Los contadores por origen penalizaban redes compartidas. El voto
 consultaba expiración y revocación antes del lote. Ninguna simulación garantiza
 compatibilidad con datos remotos. CI solo utiliza datos sintéticos.
+
+## Orden 005
+
+El PR 4 conserva los 25 commits hasta 0d61b1a. Comparar los cambios posteriores
+desde ese SHA. Mantener abiertos 1–3 y solicitar revisión de 4 sin fusionar.
+Quality checks se ejecuta en push y PR. CodeQL dinámico solo tenía una ejecución
+en main al revisar. No asumir análisis de esta rama. La API de alertas devolvió 403.
+
+Para una vista personal, copiar el origen HTTPS exacto del portal 8787 sin
+barra final en PREVIEW_ORIGIN y ejecutar en desarrollo con D1 local:
+
+```sh
+npm run db:dev
+npm start -- --ip 0.0.0.0 --port 8787 --var "PREVIEW_ORIGIN:$PREVIEW_ORIGIN"
+```
+
+El valor se pasa al proceso y cambia con la instancia. Solo wrangler.dev.toml
+declara desarrollo. El Worker conserva la comprobación de mismo origen y nunca
+deduce permisos de Forwarded. El proxy local de test:browser reproduce HTTPS
+sobre HTTP con un certificado efímero y un dominio reservado en Chromium.
+Probar /register con un alias, correo example.invalid y contraseña desechable,
+recargar el panel, cerrar sesión y volver a entrar. No guardar datos reales.

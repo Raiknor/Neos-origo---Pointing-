@@ -35,7 +35,12 @@ wrangler d1 migrations apply DB --local --persist-to "$temp/legacy" </dev/null >
 legacy --json --command "SELECT count(*) AS preserved FROM events e JOIN organization_requests r ON r.id=e.organization_id WHERE e.id='past' AND r.decision='pending' AND r.applicant='prior'" |
   node -e "const data=JSON.parse(require('fs').readFileSync(0,'utf8'));require('assert').equal(data[0].results[0].preserved,1)"
 port=$(node --input-type=module -e "import {createServer} from 'node:net'; const s=createServer(); s.listen(0,'127.0.0.1',()=>{console.log(s.address().port);s.close()})")
-wrangler dev --local --ip 127.0.0.1 --port "$port" --persist-to "$temp" >"$temp/dev.log" 2>&1 &
+extra=()
+if [[ ${BROWSER_TEST:-0} == 1 ]]; then
+  openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=preview.invalid -days 1 -keyout "$temp/key.pem" -out "$temp/cert.pem" 2>/dev/null
+  extra=(--var APP_ENV:development --var PREVIEW_ORIGIN:https://preview.invalid)
+fi
+wrangler dev "${extra[@]}" --local --ip 127.0.0.1 --port "$port" --persist-to "$temp" >"$temp/dev.log" 2>&1 &
 pid=$!
 
 for i in {1..60}; do
@@ -45,6 +50,7 @@ for i in {1..60}; do
 done
 cd "$root"
 if [[ ${BROWSER_TEST:-0} == 1 ]]; then
+  node scripts/https.mjs "$port" "$temp"
   node scripts/browser.mjs "$port"
 else
   node scripts/session.mjs "$port"

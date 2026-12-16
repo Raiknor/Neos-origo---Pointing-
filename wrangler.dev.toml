@@ -10,3 +10,6 @@ database_id = "local-dev"
 
 [assets]
 directory = "./public"
+
+[vars]
+APP_ENV = "development"
