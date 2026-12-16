@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="same-origin" />
+    <title>Estudio · CAOS NOVA by NEOS ORIGO</title>
+    <link rel="stylesheet" href="/studio/studio.css" />
+    <script type="module" src="/studio/studio.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <strong>CAOS NOVA <small>BY NEOS ORIGO</small></strong
+        ><a href="/lab/">Format Lab</a><a href="/dashboard">Volver al panel</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <span class="tag">01 / ESTUDIO</span>
+          <h1>Mis ecosistemas<span>.</span></h1>
+        </div>
+        <button id="create" hidden>＋ Nuevo espacio</button>
+      </div>
+      <p role="status" id="notice">Cargando espacios…</p>
+      <div id="home"></div>
+      <section id="workspace" hidden>
+        <div class="cover">
+          <div>
+            <small id="mode"></small>
+            <h2 id="title"></h2>
+            <p id="description"></p>
+          </div>
+          <div class="disc" aria-hidden="true"></div>
+        </div>
+        <nav aria-label="Herramientas" id="tools"></nav>
+        <div id="view" tabindex="-1"></div>
+      </section>
+    </main>
+    <dialog aria-labelledby="dialogTitle">
+      <form>
+        <h2 id="dialogTitle"></h2>
+        <div id="fields"></div>
+        <p role="alert" id="error"></p>
+        <div class="bar">
+          <button type="button" class="secondary" id="cancel">Cancelar</button
+          ><button id="save">Guardar</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

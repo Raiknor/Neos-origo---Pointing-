@@ -1,0 +1,15 @@
+name = "caos-nova-dev"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "caos-nova-dev"
+database_id = "local-dev"
+
+[assets]
+directory = "./public"
+
+[vars]
+APP_ENV = "development"
