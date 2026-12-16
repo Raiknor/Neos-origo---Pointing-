@@ -85,18 +85,22 @@ function validateCriteria(criteria) {
   }
 }
 export function validate(rules) {
+  validateBase(rules, true);
+}
+export function validateBase(rules, knockout = false) {
   fields(rules, [
     "version",
     "teams",
     "criteria",
-    "bracket",
+    ...(knockout ? ["bracket"] : []),
     "rounds",
     "lives",
     "replicas",
     "victory",
   ]);
   requireRule(rules.version === 1, "Versión no admitida");
-  validateBracket(rules.bracket, validateTeams(rules.teams));
+  const teams = validateTeams(rules.teams);
+  if (knockout) validateBracket(rules.bracket, teams);
   validateCriteria(rules.criteria);
   requireRule(
     integer(rules.rounds, 1, 20) &&
@@ -120,7 +124,7 @@ function score(criteria, values) {
     return sum + c.weight * values[i];
   }, 0);
 }
-function exchange(rules, state, frame) {
+export function exchange(rules, state, frame) {
   fields(frame, ["match", "left", "right"]);
   requireRule(frame.match === state.match, "Puntuación fuera de turno");
   const difference =

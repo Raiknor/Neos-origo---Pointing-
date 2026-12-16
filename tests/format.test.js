@@ -73,3 +73,75 @@ test("generated out-of-range scores and unrelated popularity data cannot enter t
     { seed: 405 },
   );
 });
+
+import { tournament } from "../public/lab/stages.js";
+function setup(count) {
+  const { rules } = example();
+  delete rules.bracket;
+  rules.teams = Array.from({ length: count }, (_, i) => ({
+    id: "T" + i,
+    members: ["MC" + i],
+  }));
+  return rules;
+}
+const stage = { mode: "league", groups: 1, seed: null, bonus: 0 };
+const results = (n) =>
+  Array.from({ length: n }, (_, i) => ({
+    match: "M" + (i + 1),
+    left: [10, 10],
+    right: [0, 0],
+  }));
+test("Liga reproducible sin cruces repetidos", () => {
+  fc.assert(
+    fc.property(fc.integer({ min: 2, max: 12 }), fc.nat(), (n, seed) => {
+      const run = () =>
+        tournament(setup(n), { ...stage, seed }, results((n * (n - 1)) / 2));
+      const a = run();
+      assert.deepEqual(a, run());
+      assert.equal(a.status, "complete");
+      assert.equal(
+        new Set(a.log.map((m) => [...m.teams].sort().join("/"))).size,
+        (n * (n - 1)) / 2,
+      );
+    }),
+  );
+});
+test("Liga empatada sin ganador y grupos con final", () => {
+  const frames = results(3);
+  frames[1].left = [0, 0];
+  frames[1].right = [10, 10];
+  assert.equal(tournament(setup(3), stage, frames).status, "tie");
+  const final = tournament(
+    setup(4),
+    { ...stage, mode: "hybrid", groups: 2 },
+    results(3),
+  );
+  assert.deepEqual(final.log[2].teams, ["T0", "T1"]);
+  assert.equal(final.winner, "T0");
+});
+test("Dos derrotas para salir incluso si el invicto pierde la final", () => {
+  const frames = results(3);
+  frames[1].left = [0, 0];
+  frames[1].right = [10, 10];
+  assert.equal(
+    tournament(setup(2), { ...stage, mode: "double" }, frames).winner,
+    "T0",
+  );
+  const game = tournament(
+    setup(4),
+    { ...stage, mode: "single", bonus: 1 },
+    results(2),
+  );
+  assert.deepEqual(game.log[2].lives, [2, 2]);
+});
+test("Rechaza fases y condiciones contradictorias", () => {
+  for (const invalid of [
+    { bonus: 1 },
+    { groups: 2 },
+    { mode: "hybrid" },
+    { mode: "fake" },
+    { seed: -1 },
+  ])
+    assert.throws(() => tournament(setup(4), { ...stage, ...invalid }));
+  assert.throws(() => tournament(example().rules, stage));
+});

@@ -191,6 +191,8 @@ try {
   await page.goto(base + "/lab/");
   await wait("Ganador · Sur");
   await scan("laboratorio");
+  await click("Cargar liga de ejemplo");
+  await page.getByText("Sur · 2 victorias", { exact: false }).waitFor();
   await page.locator("#rules").fill('{"rules":{"version":1}}');
   await click("Simular");
   await wait("Campos no admitidos o incompletos");

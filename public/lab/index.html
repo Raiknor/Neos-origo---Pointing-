@@ -42,6 +42,28 @@
           simulación.
         </p>
       </details>
+      <details>
+        <summary>Liga, grupos y eliminación</summary>
+        <p>
+          Quita bracket de rules. Al lado de rules y frames añade "stage":
+          {"mode":"league","groups":1,"seed":null,"bonus":0}. Usa M1, M2… como
+          identificadores de cruce. Con frames vacío verás el primer duelo.
+        </p>
+        <p>
+          league enfrenta a todos una vez. hybrid reparte equipos por turnos en
+          dos o más grupos y clasifica al primero de cada grupo para eliminación
+          simple. Si hay empate en cabeza, se detiene. single elimina tras una
+          derrota y double tras dos, emparejando por derrotas acumuladas. Un
+          equipo impar pasa de ronda.
+        </p>
+        <p>
+          seed admite null para mantener el orden o un entero de 0 a 4294967295
+          para repetir un sorteo. Solo single y double admiten bonus de 1 a 3
+          para conservar las vidas restantes y sumar el premio, hasta 10. El
+          perdedor que continúa reinicia sus vidas.
+        </p>
+      </details>
+      <button id="league">Cargar liga de ejemplo</button>
       <label
         >Formato y puntuaciones de prueba (JSON)<textarea
           id="rules"

@@ -99,3 +99,24 @@ recorridos sin asignar privilegios. Las plantillas JSON permiten reutilizar
 bloques, diseño o documento tras validación en servidor, sin publicación automática.
 El límite HTTP es 16 KiB por solicitud compacta. Playwright probó una importación
 inválida y el retorno del JSON exportado. Axe no halló infracciones en nueve estados.
+
+### 005 · Simulaciones aisladas
+Format Lab conserva las llaves manuales v1. El objeto opcional stage usa las
+mismas rondas, réplicas y criterios de evaluación sin bracket. Permite una liga,
+grupos con final eliminatoria o eliminación por una o dos derrotas. El orden
+manual o sorteado resuelve la posición entre equipos con iguales derrotas.
+Se corrigió la inversión de lados tras perder la primera final. Los empates
+en cabeza detienen el avance. El bonus conserva vidas hasta diez en eliminación.
+El sorteo reproducible es para ensayos. No escribe resultados oficiales.
+Faltan las reglas verificables de 3 VIDAS GAME OVER y validación con organizadores.
+
+npm run coverage con Node 22 midió en 55 pruebas un 79,96 % de líneas,
+81,75 % de ramas y 86,07 % de funciones de los módulos cargados seleccionados.
+No mide los procesos de Wrangler ni la ejecución del navegador.
+
+### Decisión criptográfica
+La [referencia de Workers](https://developers.cloudflare.com/workers/runtime-apis/web-crypto/)
+documenta PBKDF2 para derivación. Argon2id y scrypt no figuran como algoritmos
+de SubtleCrypto en esa tabla. Evaluar por separado compatibilidad, memoria,
+CPU bajo concurrencia y coste de una implementación alternativa antes de
+migrar. Mantener el formato versionado y las 100 000 iteraciones actuales.
