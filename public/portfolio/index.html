@@ -61,6 +61,27 @@
                 </select></label
               >
             </details>
+            <details>
+              <summary>Reutilizar una plantilla</summary>
+              <p>
+                Elige un JSON exportado. Solo tú decides cuándo guardarlo o
+                publicarlo.
+              </p>
+              <label
+                >Archivo JSON<input
+                  id="file"
+                  type="file"
+                  accept=".json,application/json"
+              /></label>
+              <label
+                >Importar<select id="part">
+                  <option value="all">Plantilla completa</option>
+                  <option value="theme">Solo el diseño</option>
+                  <option value="blocks">Añadir bloques</option>
+                </select></label
+              >
+              <button id="load">Aplicar plantilla</button>
+            </details>
             <button id="store">Guardar borrador</button>
           </div>
           <details id="history">

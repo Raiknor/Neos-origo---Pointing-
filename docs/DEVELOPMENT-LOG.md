@@ -89,3 +89,13 @@ Una muestra de 30 lecturas tardó 101 ms. No es una garantía de rendimiento.
 Playwright y Axe completaron ocho estados sin infracciones detectadas.
 [Editor](evidence/004/portafolio.png) · [Móvil](evidence/004/portafolio-movil.png)
 · [Laboratorio](evidence/004/laboratorio.png).
+
+## 005 · Entrada y creación
+El origen exacto se configura por proceso. Chromium móvil con TLS local verificó
+alta, baja de sesión y reingreso. El túnel de salida al portal externo devolvió
+403 antes del Worker. Falta la prueba de Android físico. D1 verificó que la
+readmisión no restaura permisos editoriales. La guía /inicio/ presenta ocho
+recorridos sin asignar privilegios. Las plantillas JSON permiten reutilizar
+bloques, diseño o documento tras validación en servidor, sin publicación automática.
+El límite HTTP es 16 KiB por solicitud compacta. Playwright probó una importación
+inválida y el retorno del JSON exportado. Axe no halló infracciones en nueve estados.

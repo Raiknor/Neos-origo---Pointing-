@@ -120,6 +120,11 @@ async function mutation(ctx, id, op) {
     return result.meta.changes ? json({ ok: true }) : denied(json);
   }
   const b = await readObject(req);
+  if (op === "validate") {
+    return validPortfolio(b.document)
+      ? json({ valid: true })
+      : json({ error: "Plantilla inválida" }, 400);
+  }
   if (op === "role") return grant(db, id, actor, b, json);
   if (!Number.isSafeInteger(b.revision) || b.revision < 0)
     return json({ error: "Versión inválida" }, 400);
@@ -130,7 +135,7 @@ async function mutation(ctx, id, op) {
 export async function portfolio(ctx) {
   const { db, route, user, req, json } = ctx;
   const match =
-    /^ecosystems\/([a-f0-9-]{36})\/portfolio(?:\/(public|save|publish|withdraw|role|[1-9][0-9]{0,8}))?$/.exec(
+    /^ecosystems\/([a-f0-9-]{36})\/portfolio(?:\/(public|validate|save|publish|withdraw|role|[1-9][0-9]{0,8}))?$/.exec(
       route,
     );
   if (!match) return;

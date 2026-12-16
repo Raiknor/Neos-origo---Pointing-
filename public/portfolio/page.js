@@ -239,7 +239,30 @@ function publishing() {
     render();
   });
 }
+async function importTemplate() {
+  if (dirty) throw Error("Guarda tus cambios antes de importar.");
+  const file = el("file").files[0];
+  if (!file || file.size > 131072)
+    throw Error("Elige un archivo JSON de hasta 128 KiB.");
+  let template;
+  try {
+    template = JSON.parse(await file.text());
+  } catch {
+    throw Error("No se pudo leer el JSON.");
+  }
+  await api(path + "/validate", { document: template });
+  const part = el("part").value;
+  if (part === "theme") template.blocks = doc.blocks;
+  if (part === "blocks")
+    template = { theme: doc.theme, blocks: doc.blocks.concat(template.blocks) };
+  await api(path + "/validate", { document: template });
+  if (dirty) throw Error("Conservamos tus cambios. Guarda antes de importar.");
+  doc = template;
+  applyTheme();
+  touch();
+}
 function editing() {
+  el("load").onclick = run(importTemplate);
   for (const [value, label] of Object.entries(types))
     add(el("kind"), "option", label).value = value;
   el("insert").onclick = () => edit(el("kind").value, doc.blocks.length);

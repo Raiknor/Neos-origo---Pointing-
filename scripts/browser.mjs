@@ -62,6 +62,13 @@ async function module(title, parent) {
   await wait((parent ? "— " : "") + title);
 }
 try {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto(base + "/inicio/");
+  assert.equal(await page.locator("main section a").count(), 9);
+  await scan("inicio");
+  await page.getByText("Ver eventos públicos").click();
+  await page.locator("#ranking").waitFor();
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(base + "/studio/");
   await wait("Vista de ejemplo");
   await scan("demo");
@@ -169,6 +176,17 @@ try {
   await click("Exportar JSON");
   const download = await downloaded;
   assert.equal(download.suggestedFilename(), "portafolio.json");
+  await page.getByText("Reutilizar una plantilla").click();
+  await page.setInputFiles("#file", {
+    name: "error.json",
+    mimeType: "application/json",
+    buffer: Buffer.from('{"blocks":[]}'),
+  });
+  await click("Aplicar plantilla");
+  await wait("Plantilla inválida");
+  await page.setInputFiles("#file", await download.path());
+  await click("Aplicar plantilla");
+  await wait("Cambios locales. Guarda una versión para conservarlos.");
   await download.delete();
   await page.goto(base + "/lab/");
   await wait("Ganador · Sur");
